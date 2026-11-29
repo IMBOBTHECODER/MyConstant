@@ -25,6 +25,9 @@ function render(settings) {
   document.title = t('{name} — Settings', { name: chrome.runtime.getManifest().name });
   renderInfo();
   renderBase(settings);
+  // What a long value looks like with the "shortened" numbers as set.
+  document.getElementById('shorten-example').textContent =
+    `π = ${MyConstantFormat.shorten(PI_100, settings.shortenStart, settings.shortenEnd, settings.shortenFrom)}`;
 
   for (const key of Object.keys(DEFAULT_SETTINGS)) {
     const control = controlFor(key);
@@ -36,9 +39,21 @@ function render(settings) {
 
 function readValue(control) {
   if (control.type === 'checkbox') return control.checked;
-  if (control.type === 'number') return control.valueAsNumber;
+  if (control.type === 'number') {
+    // Kept within the control's own min and max; nothing typed = the default.
+    const typed = Math.trunc(control.valueAsNumber);
+    const value = Number.isFinite(typed)
+      ? Math.min(Number(control.max), Math.max(Number(control.min), typed))
+      : DEFAULT_SETTINGS[control.name];
+    control.value = value;
+    return value;
+  }
   return control.value;
 }
+
+// For the "shortened" example: pi to 100 places (as in shared/constants.js).
+const PI_100 =
+  '3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679';
 
 let statusTimer;
 function flash(text, duration = 1500) {
@@ -134,19 +149,20 @@ const LONG = 100_000;
 const CLEAN = {
   enabled: (v) => (typeof v === 'boolean' ? v : undefined),
   keepOpen: (v) => (typeof v === 'boolean' ? v : undefined),
+  withUnit: (v) => (typeof v === 'boolean' ? v : undefined),
   pickerAction: (v) => (['both', 'insert', 'copy'].includes(v) ? v : undefined),
   myConstants: (v) =>
     Array.isArray(v)
       ? v
           .filter((c) => c && isText(c.symbol, LONG) && isText(c.value, LONG))
           .slice(0, 300)
-          .map((c) => ({ symbol: c.symbol, value: c.value }))
+          .map((c) => ({ symbol: c.symbol, value: c.value, ...(c.text === true && { text: true }) }))
       : undefined,
   bin: (v) =>
     Array.isArray(v)
       ? v
           .filter((c) => Array.isArray(c) && isText(c[0], LONG) && isText(c[1], LONG) && Number.isFinite(c[2]))
-          .map((c) => [c[0], c[1], c[2]])
+          .map((c) => (c[3] === 1 ? [c[0], c[1], c[2], 1] : [c[0], c[1], c[2]]))
       : undefined,
   pinned: (v) =>
     Array.isArray(v)
@@ -159,9 +175,14 @@ const CLEAN = {
             ...(isText(c.name, 200) && { name: c.name }),
             ...(isText(c.latex, 200) && { latex: c.latex }),
             ...(c.builtin === true && { builtin: true }),
+            ...(c.text === true && { text: true }),
           }))
       : undefined,
   precision: (v) => (Number.isFinite(v) ? MyConstantFormat.clampPrecision(v) : undefined),
+  shorten: (v) => (typeof v === 'boolean' ? v : undefined),
+  shortenStart: (v) => (Number.isFinite(v) ? MyConstantFormat.clampShorten(v, 3) : undefined),
+  shortenEnd: (v) => (Number.isFinite(v) ? MyConstantFormat.clampShorten(v, 4) : undefined),
+  shortenFrom: (v) => (Number.isFinite(v) ? MyConstantFormat.clampShortenFrom(v) : undefined),
   notation: (v) => (['normal', 'scientific'].includes(v) ? v : undefined),
   base: (v) => (Number.isFinite(v) ? MyConstantFormat.clampBase(v) : undefined),
   language: (v) =>

@@ -5,7 +5,8 @@
 //   precision  digits kept after the point (cut off, never rounded or padded)
 //   notation   'normal' or 'scientific'
 //   base       number base, 2 to 36 (10 = ordinary decimal)
-// It also multiplies a value by a coefficient the user types (see the end).
+// It also shortens long values for the screen ("3.141…3238") and multiplies
+// a value by a coefficient the user types (see the end).
 // Everything works on the digits themselves (text and whole-number
 // arithmetic), so nothing is lost to floating-point rounding.
 //
@@ -14,7 +15,7 @@
 
 (() => {
   const MIN_PRECISION = 0;
-  const MAX_PRECISION = 30;
+  const MAX_PRECISION = 100;
   const DEFAULT_PRECISION = 8;
   const MIN_BASE = 2;
   const MAX_BASE = 36;
@@ -166,6 +167,52 @@
     }
   }
 
+  // --- shortened display ---------------------------------------------------
+  // "3.141…3238": a long value shown by its first and last decimals only.
+  // For the screen alone; what is copied or inserted is always the full text.
+  const MIN_SHORTEN = 1;
+  const MAX_SHORTEN = 50;
+  const DEFAULT_SHORTEN_FROM = 8;
+
+  /** Coerces a "digits at the start / end" setting to 1-50. */
+  function clampShorten(value, fallback) {
+    if (!Number.isFinite(value)) return fallback;
+    return Math.min(MAX_SHORTEN, Math.max(MIN_SHORTEN, Math.trunc(value)));
+  }
+
+  /** Coerces the "minimum decimals to shorten" setting to 1-100. */
+  function clampShortenFrom(value) {
+    if (!Number.isFinite(value)) return DEFAULT_SHORTEN_FROM;
+    return Math.min(MAX_PRECISION, Math.max(1, Math.trunc(value)));
+  }
+
+  /**
+   * Keeps the first `start` and last `end` digits after the point and puts
+   * "…" for the rest. Text with fewer than `from` decimals, with no more
+   * decimals than `start` + `end`, or that is not
+   * a number, comes back unchanged. Works for the other bases too (digits
+   * A-Z), and leaves an exponent in place:
+   *   shorten('3.14159265358979323', 3, 4)  -> '3.141…9323'
+   *   shorten('6.62607015e-34', 2, 2)       -> '6.62…15e-34'
+   *   shorten('9.80665', 3, 4)              -> '9.80665'
+   */
+  function shorten(text, start, end, from) {
+    const a = clampShorten(start, 3);
+    const b = clampShorten(end, 4);
+    // `from`: how many decimals a value needs before it counts as long.
+    const least = Math.max(a + b + 1, clampShortenFrom(from));
+    const match = /^(-?[0-9A-Z]+\.)([0-9A-Z]+)(.*)$/.exec(String(text));
+    if (!match || match[2].length < least) return String(text);
+    return `${match[1]}${match[2].slice(0, a)}…${match[2].slice(-b)}${match[3]}`;
+  }
+
+  /** The text to put on screen for a value, following the settings. */
+  function display(text, settings) {
+    return settings?.shorten
+      ? shorten(text, settings.shortenStart, settings.shortenEnd, settings.shortenFrom)
+      : String(text);
+  }
+
   // --- coefficient -------------------------------------------------------
   // "2", "0.5", "1/2", "-3", "1e3", "2.5/4": a number, optionally divided
   // by another.
@@ -226,8 +273,10 @@
     }
 
     // Long division, one digit at a time, until it comes out even.
+    // (MAX_DIGITS is beyond what any stored value has.)
+    const MAX_DIGITS = 250;
     let digits = '';
-    while (digits.length < 80) {
+    while (digits.length < MAX_DIGITS) {
       digits += (n / d).toString();
       n = (n % d) * 10n;
       if (n === 0n) break;
@@ -264,10 +313,22 @@
     };
   }
 
+  /**
+   * `text` followed by the constant's unit ("299792458 m/s"), when the "add
+   * the unit" setting is on and the constant has one (MyConstantData.unitOf,
+   * shared/constants.js); otherwise `text` as it is. For what is copied,
+   * inserted and reported; the buttons do not show it.
+   */
+  function withUnit(text, constant, settings) {
+    const unit = settings?.withUnit === true ? (globalThis.MyConstantData?.unitOf(constant) ?? '') : '';
+    return unit ? `${text}${unit === '°' ? '' : ' '}${unit}` : text;
+  }
+
   globalThis.MyConstantFormat = {
     parseCoefficient,
     multiply,
     shown,
+    withUnit,
     MIN_PRECISION,
     MAX_PRECISION,
     DEFAULT_PRECISION,
@@ -279,5 +340,11 @@
     toScientific,
     toBase,
     formatValue,
+    MIN_SHORTEN,
+    MAX_SHORTEN,
+    clampShorten,
+    clampShortenFrom,
+    shorten,
+    display,
   };
 })();

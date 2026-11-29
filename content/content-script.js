@@ -9,7 +9,8 @@
 // right-click menu) listing the user's pinned constants
 // and their own constants. Clicking one types it into the text field the
 // user is in (if any) and copies it. The text cursor stays in that field
-// while the picker is open.
+// while the picker is open. A unit conversion is first multiplied by the
+// number the user has highlighted, if any.
 
 (() => {
   // Mirror of shared/settings.js
@@ -19,6 +20,11 @@
     bin: [],
     pinned: [],
     precision: 8,
+    shorten: false,
+    shortenStart: 3,
+    shortenEnd: 4,
+    shortenFrom: 8,
+    withUnit: false,
     notation: 'normal',
     base: 10,
     language: 'auto',
@@ -218,6 +224,8 @@
       width: 260px;
       max-height: 340px;
       overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, CanvasText 40%, Canvas) transparent;
       padding: 14px;
       border: 1px solid color-mix(in srgb, CanvasText 35%, Canvas);
       background: Canvas;
@@ -260,7 +268,7 @@
     }
     input[aria-invalid='true'] { outline: 2px solid #dc2626; }
     .note { margin: 0 0 12px; opacity: 0.65; }
-    .status { margin: 10px 0 0; text-align: center; }
+    .status { margin: 10px 0 0; text-align: center; overflow-wrap: anywhere; }
     .status:empty { display: none; }
   `;
 
@@ -293,6 +301,8 @@
   // picker opens.
   let coefficient = null;
   const shown = (constant) => MyConstantFormat.shown(constant, settings, coefficient);
+  // For the screen: long values may be shortened (the "shorten" setting).
+  const display = (value) => MyConstantFormat.display(value, settings);
 
   function addSection(panel, title, constants, status) {
     if (!constants.length) return;
@@ -304,12 +314,20 @@
       // in manifest.json.
       button.append(MyConstantLatex.label(constant));
       button.type = 'button';
-      button.title = `${constant.name || constant.symbol}: ${shown(constant).text}`;
+      button.title = `${constant.name || constant.symbol}: ${display(shown(constant).text)}`;
       button.addEventListener('click', async () => {
         // Worked out now, not when the picker opened: the coefficient box
         // may have been filled in since.
-        const { text: value, scaled } = shown(constant);
-        const symbol = scaled ? `${coefficient.text} × ${constant.symbol}` : constant.symbol;
+        // A unit conversion also takes a number highlighted on the page as
+        // its multiplier: highlight 100, click in→m, get 2.54 (typed over
+        // the 100 if that is in a text field). The coefficient box, when
+        // filled in, comes first.
+        const by = coefficient ?? (MyConstantData.isConversion(constant) ? selectedNumber() : null);
+        const { text: number, scaled } = MyConstantFormat.shown(constant, settings, by);
+        // With the "add the unit" setting, "299792458 m/s".
+        const value = MyConstantFormat.withUnit(number, constant, settings);
+        const said = MyConstantFormat.withUnit(display(number), constant, settings);
+        const symbol = scaled ? `${by.text} × ${constant.symbol}` : constant.symbol;
         // Type it into the field the user is in, copy it, or both (so it
         // is on the clipboard either way): the pickerAction setting.
         const action = settings.pickerAction;
@@ -318,9 +336,9 @@
         const ok = inserted || copied;
         if (ok) MyConstantUsage.record(constant);
         status.textContent = inserted
-          ? t('Inserted {symbol} = {value}', { symbol, value })
+          ? t('Inserted {symbol} = {value}', { symbol, value: said })
           : copied
-            ? t('Copied {symbol} = {value}', { symbol, value })
+            ? t('Copied {symbol} = {value}', { symbol, value: said })
             : action === 'insert'
               ? t('No text field to insert into')
               : t('Could not copy');
@@ -376,6 +394,29 @@
       return { node, start: null, end: null, range };
     }
     return null;
+  }
+
+  /**
+   * The number the user has highlighted, in the field they are typing in or
+   * anywhere on the page, read like the coefficient box reads its text
+   * (see MyConstantFormat.parseCoefficient). Null if what is highlighted is
+   * not a number, or nothing is. Unit conversions are multiplied by it.
+   * Not for a picker opened for a small frame: the selection is in that
+   * frame, out of reach from here.
+   */
+  function selectedNumber() {
+    if (!picker || picker.fromFrame !== undefined) return null;
+    // The field in use now; else what is highlighted on the page; else the
+    // field noted earlier (the focus may be in the coefficient box).
+    const inField = (target) =>
+      target.range ? target.range.toString() : target.start !== null ? target.node.value.slice(target.start, target.end) : '';
+    const current = editableTarget();
+    let text = current ? inField(current) : '';
+    if (!text) text = String(window.getSelection() ?? '');
+    if (!text && !current && picker.target) text = inField(picker.target);
+    text = text.trim().replace('−', '-'); // a typeset minus sign
+    if (!text || text.length > 60) return null;
+    return MyConstantFormat.parseCoefficient(text) || null;
   }
 
   // Google Docs draws its pages itself; what is typed goes to an empty

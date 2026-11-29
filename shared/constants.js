@@ -26,67 +26,73 @@
 // Simple multiples (pi/2, 2e, ...) are not listed: the coefficient box in
 // the popup and the quick picker multiplies any constant on the way out.
 //
-// Mathematical values are stored to 30 decimal places. What is shown and
+// Mathematical values are stored to 100 decimal places. What is shown and
 // copied is cut to the "decimal places" setting (see shared/format.js).
 // Physical values are in SI units, as published by NIST (2022 CODATA
 // adjustment), written so they paste straight into a calculator or code
 // ("6.62607015e-34"). The unit is in the name. They are cut by the same
 // setting but never padded: these are all the digits that are known.
+//
+// The unit, for the "add the unit" setting (MyConstantData.unitOf at the
+// bottom), is not a field of its own. It is read from the row: for physical,
+// chemistry and astronomical constants it is the last thing in brackets in
+// `name` ("(m/s)"; "(no unit)" for none), so end those names with the unit;
+// for anything written "a→b" it is b.
 
 globalThis.MyConstantData = {
   CATEGORIES: [
     {
       title: 'Mathematical constants',
       constants: [
-        { core: true, popular: true, symbol: 'π', latex: '\\pi', name: 'Pi', value: '3.141592653589793238462643383279' },
-        { core: true, popular: true, symbol: 'e', latex: 'e', name: "Euler's number", value: '2.718281828459045235360287471352' },
-        { core: true, popular: true, symbol: 'φ', latex: '\\varphi', name: 'Golden ratio (phi)', value: '1.618033988749894848204586834365' },
-        { core: true, medium: true, symbol: 'τ', latex: '\\tau', name: 'Tau (2 pi)', value: '6.283185307179586476925286766559' },
-        { core: true, popular: true, symbol: '√2', latex: '\\sqrt{2}', name: 'Square root of 2 (sqrt 2)', value: '1.414213562373095048801688724209' },
-        { core: true, medium: true, symbol: '√3', latex: '\\sqrt{3}', name: 'Square root of 3 (sqrt 3)', value: '1.732050807568877293527446341505' },
-        { symbol: '√5', latex: '\\sqrt{5}', name: 'Square root of 5 (sqrt 5)', value: '2.236067977499789696409173668731' },
-        { symbol: '∛2', latex: '\\sqrt[3]{2}', name: 'Cube root of 2 (cbrt 2)', value: '1.259921049894873164767210607278' },
-        { symbol: '1/√2', latex: '\\frac{1}{\\sqrt{2}}', name: 'One over square root of 2 (1/sqrt 2)', value: '0.707106781186547524400844362104' },
-        { core: true, medium: true, symbol: 'ln 2', latex: '\\ln 2', name: 'Natural log of 2', value: '0.693147180559945309417232121458' },
-        { core: true, symbol: 'ln 10', latex: '\\ln 10', name: 'Natural log of 10', value: '2.302585092994045684017991454684' },
-        { symbol: 'log e', latex: '\\log_{10} e', name: 'Base-10 log of e (log10 e)', value: '0.434294481903251827651128918916' },
-        { symbol: 'log 2', latex: '\\log_{10} 2', name: 'Base-10 log of 2 (log10 2)', value: '0.301029995663981195213738894724' },
-        { core: true, symbol: 'γ', latex: '\\gamma', name: 'Euler–Mascheroni constant (gamma)', value: '0.577215664901532860606512090082' },
-        { symbol: 'π²', latex: '\\pi^2', name: 'Pi squared', value: '9.869604401089358618834490999876' },
-        { symbol: '√π', latex: '\\sqrt{\\pi}', name: 'Square root of pi (sqrt pi)', value: '1.772453850905516027298167483341' },
-        { symbol: '√2π', latex: '\\sqrt{2\\pi}', name: 'Square root of 2 pi (sqrt 2 pi)', value: '2.506628274631000502415765284811' },
-        { symbol: '1/π', latex: '\\frac{1}{\\pi}', name: 'One over pi (reciprocal)', value: '0.318309886183790671537767526745' },
-        { symbol: '1/e', latex: '\\frac{1}{e}', name: 'One over e (reciprocal)', value: '0.367879441171442321595523770161' },
-        { symbol: 'eᵖⁱ', latex: 'e^{\\pi}', name: "Gelfond's constant (e to the pi)", value: '23.140692632779269005729086367948' },
-        { symbol: 'G', latex: 'G', name: "Catalan's constant", value: '0.915965594177219015054603514932' },
-        { symbol: 'ζ(3)', latex: '\\zeta(3)', name: "Apéry's constant (zeta 3)", value: '1.202056903159594285399738161511' },
-        { core: true, medium: true, symbol: '°→rad', latex: '{}^{\\circ} \\to \\mathrm{rad}', name: 'Degrees to radians (pi / 180)', value: '0.017453292519943295769236907684' },
-        { core: true, symbol: 'rad→°', latex: '\\mathrm{rad} \\to {}^{\\circ}', name: 'Radians to degrees (180 / pi)', value: '57.295779513082320876798154814105' },
-        { symbol: '√7', latex: '\\sqrt{7}', name: 'Square root of 7 (sqrt 7)', value: '2.645751311064590590501615753639' },
-        { symbol: '√10', latex: '\\sqrt{10}', name: 'Square root of 10 (sqrt 10)', value: '3.162277660168379331998893544432' },
-        { symbol: '∛3', latex: '\\sqrt[3]{3}', name: 'Cube root of 3 (cbrt 3)', value: '1.442249570307408382321638310780' },
-        { symbol: '√e', latex: '\\sqrt{e}', name: 'Square root of e (sqrt e)', value: '1.648721270700128146848650787814' },
-        { symbol: 'e²', latex: 'e^2', name: 'e squared', value: '7.389056098930650227230427460575' },
-        { symbol: 'πᵉ', latex: '\\pi^{e}', name: 'Pi to the e', value: '22.459157718361045473427152204543' },
-        { symbol: 'ln 3', latex: '\\ln 3', name: 'Natural log of 3', value: '1.098612288668109691395245236922' },
-        { symbol: 'ln π', latex: '\\ln \\pi', name: 'Natural log of pi', value: '1.144729885849400174143427351353' },
-        { symbol: 'log₂ e', latex: '\\log_{2} e', name: 'Base-2 log of e (log2 e)', value: '1.442695040888963407359924681001' },
-        { symbol: 'log₂ 10', latex: '\\log_{2} 10', name: 'Base-2 log of 10 (log2 10)', value: '3.321928094887362347870319429489' },
-        { symbol: '1/φ', latex: '\\frac{1}{\\varphi}', name: 'Golden ratio conjugate (1 / phi)', value: '0.618033988749894848204586834365' },
-        { symbol: 'δₛ', latex: '\\delta_{\\mathrm{S}}', name: 'Silver ratio (1 + sqrt 2)', value: '2.414213562373095048801688724209' },
-        { symbol: 'ρ', latex: '\\rho', name: 'Plastic number', value: '1.324717957244746025960908854478' },
-        { symbol: 'ζ(2)', latex: '\\zeta(2)', name: 'Basel constant (zeta 2, pi squared over 6)', value: '1.644934066848226436472415166646' },
-        { symbol: 'K₀', latex: 'K_0', name: "Khinchin's constant", value: '2.685452001065306445309714835481' },
-        { symbol: 'A', latex: 'A', name: 'Glaisher–Kinkelin constant', value: '1.282427129100622636875342568869' },
-        { symbol: 'C₂', latex: 'C_2', name: 'Twin prime constant', value: '0.660161815846869573927812110014' },
-        { symbol: 'M', latex: 'M', name: 'Meissel–Mertens constant', value: '0.261497212847642783755426838608' },
-        { symbol: 'Ω', latex: '\\Omega', name: 'Omega constant (Lambert W of 1)', value: '0.567143290409783872999968662210' },
-        { symbol: 'd', latex: 'd', name: 'Dottie number (cos x = x)', value: '0.739085133215160641655312087673' },
-        { symbol: 'ϖ', latex: '\\varpi', name: 'Lemniscate constant', value: '2.622057554292119810464839589891' },
-        { symbol: 'iⁱ', latex: 'i^{i}', name: 'i to the i (e to the minus pi over 2)', value: '0.207879576350761908546955619834' },
-        { symbol: 'e^(π√163)', latex: 'e^{\\pi\\sqrt{163}}', name: "Ramanujan's constant (e to the pi sqrt 163)", value: '262537412640768743.999999999999250072597198185688' },
-        { symbol: 'δ', latex: '\\delta', name: 'Feigenbaum constant delta', value: '4.669201609102990671853203820466' },
-        { symbol: 'α', latex: '\\alpha_{\\mathrm{F}}', name: 'Feigenbaum constant alpha', value: '2.502907875095892822283902873218' },
+        { core: true, popular: true, symbol: 'π', latex: '\\pi', name: 'Pi', value: '3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679' },
+        { core: true, popular: true, symbol: 'e', latex: 'e', name: "Euler's number", value: '2.7182818284590452353602874713526624977572470936999595749669676277240766303535475945713821785251664274' },
+        { core: true, popular: true, symbol: 'φ', latex: '\\varphi', name: 'Golden ratio (phi)', value: '1.6180339887498948482045868343656381177203091798057628621354486227052604628189024497072072041893911374' },
+        { core: true, medium: true, symbol: 'τ', latex: '\\tau', name: 'Tau (2 pi)', value: '6.2831853071795864769252867665590057683943387987502116419498891846156328125724179972560696506842341359' },
+        { core: true, popular: true, symbol: '√2', latex: '\\sqrt{2}', name: 'Square root of 2 (sqrt 2)', value: '1.4142135623730950488016887242096980785696718753769480731766797379907324784621070388503875343276415727' },
+        { core: true, medium: true, symbol: '√3', latex: '\\sqrt{3}', name: 'Square root of 3 (sqrt 3)', value: '1.7320508075688772935274463415058723669428052538103806280558069794519330169088000370811461867572485756' },
+        { symbol: '√5', latex: '\\sqrt{5}', name: 'Square root of 5 (sqrt 5)', value: '2.2360679774997896964091736687312762354406183596115257242708972454105209256378048994144144083787822749' },
+        { symbol: '∛2', latex: '\\sqrt[3]{2}', name: 'Cube root of 2 (cbrt 2)', value: '1.2599210498948731647672106072782283505702514647015079800819751121552996765139594837293965624362550941' },
+        { symbol: '1/√2', latex: '\\frac{1}{\\sqrt{2}}', name: 'One over square root of 2 (1/sqrt 2)', value: '0.7071067811865475244008443621048490392848359376884740365883398689953662392310535194251937671638207863' },
+        { core: true, medium: true, symbol: 'ln 2', latex: '\\ln 2', name: 'Natural log of 2', value: '0.6931471805599453094172321214581765680755001343602552541206800094933936219696947156058633269964186875' },
+        { core: true, symbol: 'ln 10', latex: '\\ln 10', name: 'Natural log of 10', value: '2.3025850929940456840179914546843642076011014886287729760333279009675726096773524802359972050895982983' },
+        { symbol: 'log e', latex: '\\log_{10} e', name: 'Base-10 log of e (log10 e)', value: '0.4342944819032518276511289189166050822943970058036665661144537831658646492088707747292249493384317483' },
+        { symbol: 'log 2', latex: '\\log_{10} 2', name: 'Base-10 log of 2 (log10 2)', value: '0.3010299956639811952137388947244930267681898814621085413104274611271081892744245094869272521181861720' },
+        { core: true, symbol: 'γ', latex: '\\gamma', name: 'Euler–Mascheroni constant (gamma)', value: '0.5772156649015328606065120900824024310421593359399235988057672348848677267776646709369470632917467495' },
+        { symbol: 'π²', latex: '\\pi^2', name: 'Pi squared', value: '9.8696044010893586188344909998761511353136994072407906264133493762200448224192052430017734037185522318' },
+        { symbol: '√π', latex: '\\sqrt{\\pi}', name: 'Square root of pi (sqrt pi)', value: '1.7724538509055160272981674833411451827975494561223871282138077898529112845910321813749506567385446654' },
+        { symbol: '√2π', latex: '\\sqrt{2\\pi}', name: 'Square root of 2 pi (sqrt 2 pi)', value: '2.5066282746310005024157652848110452530069867406099383166299235763422936546078419749465958383780572661' },
+        { symbol: '1/π', latex: '\\frac{1}{\\pi}', name: 'One over pi (reciprocal)', value: '0.3183098861837906715377675267450287240689192914809128974953346881177935952684530701802276055325061719' },
+        { symbol: '1/e', latex: '\\frac{1}{e}', name: 'One over e (reciprocal)', value: '0.3678794411714423215955237701614608674458111310317678345078368016974614957448998033571472743459196437' },
+        { symbol: 'eᵖⁱ', latex: 'e^{\\pi}', name: "Gelfond's constant (e to the pi)", value: '23.1406926327792690057290863679485473802661062426002119934450464095243423506904527835169719970675492196' },
+        { symbol: 'G', latex: 'G', name: "Catalan's constant", value: '0.9159655941772190150546035149323841107741493742816721342664981196217630197762547694793565129261151062' },
+        { symbol: 'ζ(3)', latex: '\\zeta(3)', name: "Apéry's constant (zeta 3)", value: '1.2020569031595942853997381615114499907649862923404988817922715553418382057863130901864558736093352581' },
+        { core: true, medium: true, symbol: '°→rad', latex: '{}^{\\circ} \\to \\mathrm{rad}', name: 'Degrees to radians (pi / 180)', value: '0.0174532925199432957692369076848861271344287188854172545609719144017100911460344944368224156963450948' },
+        { core: true, symbol: 'rad→°', latex: '\\mathrm{rad} \\to {}^{\\circ}', name: 'Radians to degrees (180 / pi)', value: '57.2957795130823208767981548141051703324054724665643215491602438612028471483215526324409689958511109441' },
+        { symbol: '√7', latex: '\\sqrt{7}', name: 'Square root of 7 (sqrt 7)', value: '2.6457513110645905905016157536392604257102591830824501803683344592010688232302836277603928864745436106' },
+        { symbol: '√10', latex: '\\sqrt{10}', name: 'Square root of 10 (sqrt 10)', value: '3.1622776601683793319988935444327185337195551393252168268575048527925944386392382213442481083793002951' },
+        { symbol: '∛3', latex: '\\sqrt[3]{3}', name: 'Cube root of 3 (cbrt 3)', value: '1.4422495703074083823216383107801095883918692534993505775464161945416875968299973398547554797056452566' },
+        { symbol: '√e', latex: '\\sqrt{e}', name: 'Square root of e (sqrt e)', value: '1.6487212707001281468486507878141635716537761007101480115750793116406610211942156086327765200563666430' },
+        { symbol: 'e²', latex: 'e^2', name: 'e squared', value: '7.3890560989306502272304274605750078131803155705518473240871278225225737960790577633843124850791217947' },
+        { symbol: 'πᵉ', latex: '\\pi^{e}', name: 'Pi to the e', value: '22.4591577183610454734271522045437350275893151339966922492030025540669260403991179123185197527271430315' },
+        { symbol: 'ln 3', latex: '\\ln 3', name: 'Natural log of 3', value: '1.0986122886681096913952452369225257046474905578227494517346943336374942932186089668736157548137320887' },
+        { symbol: 'ln π', latex: '\\ln \\pi', name: 'Natural log of pi', value: '1.1447298858494001741434273513530587116472948129153115715136230714721377698848260797836232702754897077' },
+        { symbol: 'log₂ e', latex: '\\log_{2} e', name: 'Base-2 log of e (log2 e)', value: '1.4426950408889634073599246810018921374266459541529859341354494069311092191811850798855266228935063444' },
+        { symbol: 'log₂ 10', latex: '\\log_{2} 10', name: 'Base-2 log of 10 (log2 10)', value: '3.3219280948873623478703194294893901758648313930245806120547563958159347766086252158501397433593701550' },
+        { symbol: '1/φ', latex: '\\frac{1}{\\varphi}', name: 'Golden ratio conjugate (1 / phi)', value: '0.6180339887498948482045868343656381177203091798057628621354486227052604628189024497072072041893911374' },
+        { symbol: 'δₛ', latex: '\\delta_{\\mathrm{S}}', name: 'Silver ratio (1 + sqrt 2)', value: '2.4142135623730950488016887242096980785696718753769480731766797379907324784621070388503875343276415727' },
+        { symbol: 'ρ', latex: '\\rho', name: 'Plastic number', value: '1.3247179572447460259609088544780973407344040569017333645340150503028278512455475940546993479817872803' },
+        { symbol: 'ζ(2)', latex: '\\zeta(2)', name: 'Basel constant (zeta 2, pi squared over 6)', value: '1.6449340668482264364724151666460251892189499012067984377355582293700074704032008738336289006197587053' },
+        { symbol: 'K₀', latex: 'K_0', name: "Khinchin's constant", value: '2.6854520010653064453097148354817956938203822939944629530511523455572188595371520028011411749318476979' },
+        { symbol: 'A', latex: 'A', name: 'Glaisher–Kinkelin constant', value: '1.2824271291006226368753425688697917277676889273250011920637400217404063088588264611297364919582023743' },
+        { symbol: 'C₂', latex: 'C_2', name: 'Twin prime constant', value: '0.6601618158468695739278121100145557784326233602847334133194484233354056423044952771437600314138398679' },
+        { symbol: 'M', latex: 'M', name: 'Meissel–Mertens constant', value: '0.2614972128476427837554268386086958590515666482611992061920642139249245108973682097141426314342466510' },
+        { symbol: 'Ω', latex: '\\Omega', name: 'Omega constant (Lambert W of 1)', value: '0.5671432904097838729999686622103555497538157871865125081351310792230457930866845666932194469617522945' },
+        { symbol: 'd', latex: 'd', name: 'Dottie number (cos x = x)', value: '0.7390851332151606416553120876738734040134117589007574649656806357732846548835475945993761069317665318' },
+        { symbol: 'ϖ', latex: '\\varpi', name: 'Lemniscate constant', value: '2.6220575542921198104648395898911194136827549514316231628168217038007905870704142502302955329614290934' },
+        { symbol: 'iⁱ', latex: 'i^{i}', name: 'i to the i (e to the minus pi over 2)', value: '0.2078795763507619085469556198349787700338778416317696080751358830554198772854821397886002778654260353' },
+        { symbol: 'e^(π√163)', latex: 'e^{\\pi\\sqrt{163}}', name: "Ramanujan's constant (e to the pi sqrt 163)", value: '262537412640768743.9999999999992500725971981856888793538563373369908627075374103782106479101186073129511813461860645041' },
+        { symbol: 'δ', latex: '\\delta', name: 'Feigenbaum constant delta', value: '4.6692016091029906718532038204662016172581855774757686327456513430041343302113147371386897440239480138' },
+        { symbol: 'α', latex: '\\alpha_{\\mathrm{F}}', name: 'Feigenbaum constant alpha', value: '2.5029078750958928222839028732182157863812713767271499773361920567792354631795902067032996497464338341' },
       ],
     },
     {
@@ -181,7 +187,7 @@ globalThis.MyConstantData = {
       constants: [
         { core: true, medium: true, symbol: 'au', latex: '\\mathrm{au}', name: 'Astronomical unit (m)', value: '149597870700' },
         { core: true, medium: true, symbol: 'ly', latex: '\\mathrm{ly}', name: 'Light-year (m)', value: '9.4607304725808e15' },
-        { core: true, symbol: 'pc', latex: '\\mathrm{pc}', name: 'Parsec (m)', value: '3.085677581491367278913937957796e16' },
+        { core: true, symbol: 'pc', latex: '\\mathrm{pc}', name: 'Parsec (m)', value: '3.0856775814913672789139379577964716107319211604091798014040192277023292186999296869832135338806555993e16' },
         { core: true, symbol: 'M☉', latex: 'M_{\\odot}', name: 'Solar mass, sun (kg)', value: '1.98841e30' },
         { symbol: 'R☉', latex: 'R_{\\odot}', name: 'Solar radius, sun (m)', value: '6.957e8' },
         { symbol: 'L☉', latex: 'L_{\\odot}', name: 'Solar luminosity, sun (W)', value: '3.828e26' },
@@ -213,7 +219,7 @@ globalThis.MyConstantData = {
     },
     {
       // Multiply by the value to convert. All exact by definition, except
-      // the two with repeating decimals, which are stored to 30 places.
+      // those that never end (1/3.6, 1/0.3048, ...), stored to 100 places.
       title: 'Unit conversions',
       wide: true,
       constants: [
@@ -225,9 +231,9 @@ globalThis.MyConstantData = {
         { symbol: 'gal→L', latex: '\\mathrm{gal} \\to \\mathrm{L}', name: 'US gallons to litres', value: '3.785411784' },
         { core: true, medium: true, symbol: 'lb→kg', latex: '\\mathrm{lb} \\to \\mathrm{kg}', name: 'Pounds to kilograms', value: '0.45359237' },
         { symbol: 'oz→kg', latex: '\\mathrm{oz} \\to \\mathrm{kg}', name: 'Ounces to kilograms', value: '0.028349523125' },
-        { core: true, symbol: 'km/h→m/s', latex: '\\mathrm{km/h} \\to \\mathrm{m/s}', name: 'Kilometres per hour to metres per second (kph)', value: '0.277777777777777777777777777777' },
+        { core: true, symbol: 'km/h→m/s', latex: '\\mathrm{km/h} \\to \\mathrm{m/s}', name: 'Kilometres per hour to metres per second (kph)', value: '0.2777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777' },
         { symbol: 'mph→m/s', latex: '\\mathrm{mph} \\to \\mathrm{m/s}', name: 'Miles per hour to metres per second', value: '0.44704' },
-        { symbol: 'kn→m/s', latex: '\\mathrm{kn} \\to \\mathrm{m/s}', name: 'Knots to metres per second', value: '0.514444444444444444444444444444' },
+        { symbol: 'kn→m/s', latex: '\\mathrm{kn} \\to \\mathrm{m/s}', name: 'Knots to metres per second', value: '0.5144444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444' },
         { core: true, symbol: 'cal→J', latex: '\\mathrm{cal} \\to \\mathrm{J}', name: 'Calories to joules (thermochemical)', value: '4.184' },
         { symbol: 'kWh→J', latex: '\\mathrm{kWh} \\to \\mathrm{J}', name: 'Kilowatt-hours to joules', value: '3600000' },
         { symbol: 'BTU→J', latex: '\\mathrm{BTU} \\to \\mathrm{J}', name: 'British thermal units to joules (IT)', value: '1055.05585262' },
@@ -235,11 +241,11 @@ globalThis.MyConstantData = {
         { symbol: 'psi→Pa', latex: '\\mathrm{psi} \\to \\mathrm{Pa}', name: 'Pounds per square inch to pascals', value: '6894.757293168361' },
         { symbol: 'mmHg→Pa', latex: '\\mathrm{mmHg} \\to \\mathrm{Pa}', name: 'Millimetres of mercury to pascals (torr)', value: '133.322387415' },
         { symbol: 'yd→m', latex: '\\mathrm{yd} \\to \\mathrm{m}', name: 'Yards to metres', value: '0.9144' },
-        { symbol: 'm→ft', latex: '\\mathrm{m} \\to \\mathrm{ft}', name: 'Metres to feet', value: '3.280839895013123359580052493438' },
-        { symbol: 'm→in', latex: '\\mathrm{m} \\to \\mathrm{in}', name: 'Metres to inches', value: '39.370078740157480314960629921259' },
-        { symbol: 'km→mi', latex: '\\mathrm{km} \\to \\mathrm{mi}', name: 'Kilometres to miles', value: '0.621371192237333969617434184363' },
-        { symbol: 'kg→lb', latex: '\\mathrm{kg} \\to \\mathrm{lb}', name: 'Kilograms to pounds', value: '2.20462262184877580722973801345' },
-        { symbol: 'L→gal', latex: '\\mathrm{L} \\to \\mathrm{gal}', name: 'Litres to US gallons', value: '0.264172052358148415379899921609' },
+        { symbol: 'm→ft', latex: '\\mathrm{m} \\to \\mathrm{ft}', name: 'Metres to feet', value: '3.2808398950131233595800524934383202099737532808398950131233595800524934383202099737532808398950131233' },
+        { symbol: 'm→in', latex: '\\mathrm{m} \\to \\mathrm{in}', name: 'Metres to inches', value: '39.3700787401574803149606299212598425196850393700787401574803149606299212598425196850393700787401574803' },
+        { symbol: 'km→mi', latex: '\\mathrm{km} \\to \\mathrm{mi}', name: 'Kilometres to miles', value: '0.6213711922373339696174341843633182215859381213711922373339696174341843633182215859381213711922373339' },
+        { symbol: 'kg→lb', latex: '\\mathrm{kg} \\to \\mathrm{lb}', name: 'Kilograms to pounds', value: '2.2046226218487758072297380134502703385420702733601978357792923192248582135541653842193156820517064694' },
+        { symbol: 'L→gal', latex: '\\mathrm{L} \\to \\mathrm{gal}', name: 'Litres to US gallons', value: '0.2641720523581484153798999216091625079592661827038894218225427281546181185555267453037547790335721108' },
         { symbol: 'ft²→m²', latex: '\\mathrm{ft}^2 \\to \\mathrm{m}^2', name: 'Square feet to square metres', value: '0.09290304' },
         { symbol: 'mi²→m²', latex: '\\mathrm{mi}^2 \\to \\mathrm{m}^2', name: 'Square miles to square metres', value: '2589988.110336' },
         { symbol: 'ft³→m³', latex: '\\mathrm{ft}^3 \\to \\mathrm{m}^3', name: 'Cubic feet to cubic metres', value: '0.028316846592' },
@@ -255,10 +261,10 @@ globalThis.MyConstantData = {
         { symbol: 'ft·lbf→J', latex: '\\mathrm{ft·lbf} \\to \\mathrm{J}', name: 'Foot-pounds to joules', value: '1.3558179483314004' },
         { symbol: 'kcal→J', latex: '\\mathrm{kcal} \\to \\mathrm{J}', name: 'Kilocalories to joules (food calories)', value: '4184' },
         { symbol: 'PS→W', latex: '\\mathrm{PS} \\to \\mathrm{W}', name: 'Metric horsepower to watts', value: '735.49875' },
-        { symbol: 'Torr→Pa', latex: '\\mathrm{Torr} \\to \\mathrm{Pa}', name: 'Torr to pascals', value: '133.322368421052631578947368421052' },
+        { symbol: 'Torr→Pa', latex: '\\mathrm{Torr} \\to \\mathrm{Pa}', name: 'Torr to pascals', value: '133.3223684210526315789473684210526315789473684210526315789473684210526315789473684210526315789473684210' },
         { symbol: 'inHg→Pa', latex: '\\mathrm{inHg} \\to \\mathrm{Pa}', name: 'Inches of mercury to pascals', value: '3386.388640341' },
-        { symbol: 'rpm→rad/s', latex: '\\mathrm{rpm} \\to \\mathrm{rad/s}', name: 'Revolutions per minute to radians per second', value: '0.104719755119659774615421446109' },
-        { symbol: '°F→K', latex: '{}^{\\circ}\\mathrm{F} \\to \\mathrm{K}', name: 'Fahrenheit degree size in kelvins (5/9)', value: '0.555555555555555555555555555555' },
+        { symbol: 'rpm→rad/s', latex: '\\mathrm{rpm} \\to \\mathrm{rad/s}', name: 'Revolutions per minute to radians per second', value: '0.1047197551196597746154214461093167628065723133125035273658314864102605468762069666209344941780705689' },
+        { symbol: '°F→K', latex: '{}^{\\circ}\\mathrm{F} \\to \\mathrm{K}', name: 'Fahrenheit degree size in kelvins (5/9)', value: '0.5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555' },
         { symbol: 'd→s', latex: '\\mathrm{d} \\to \\mathrm{s}', name: 'Days to seconds', value: '86400' },
       ],
     },
@@ -272,8 +278,13 @@ globalThis.MyConstantData = {
 //   added   keys of non-core constants switched on
 //   hidden  keys of core constants switched off
 
-/** Identifies a built-in constant (two share the symbol "G"). */
-MyConstantData.keyOf = (constant) => `${constant.symbol}|${constant.value}`;
+/**
+ * Identifies a built-in constant (two share the symbol "G"): its symbol and
+ * the value cut to 30 decimal places. Cut, because keys are saved in the
+ * settings and counted in the usage; the full 100 digits would not fit.
+ */
+MyConstantData.keyOf = (constant) =>
+  `${constant.symbol}|${String(constant.value).replace(/(\.\d{30})\d+/, '$1')}`;
 
 /** True if the constant is in the popup, given the settings. */
 MyConstantData.isIncluded = (constant, settings) => {
@@ -357,3 +368,38 @@ MyConstantData.presetSelection = (preset) => {
   }
   return { added, hidden };
 };
+
+/**
+ * True for a built-in unit conversion (in→m, lb→kg, ...). The quick picker
+ * multiplies these by a number the user has highlighted on the page.
+ */
+const CONVERSION_KEYS = new Set(
+  MyConstantData.CATEGORIES.find((category) => category.title === 'Unit conversions').constants.map(MyConstantData.keyOf)
+);
+MyConstantData.isConversion = (constant) =>
+  Boolean(constant?.builtin) && CONVERSION_KEYS.has(MyConstantData.keyOf(constant));
+
+// Units
+// -----------------------------------------
+// Worked out once from the rows (see the note at the top of this file):
+// "a→b" gives b (in→m: m); otherwise, outside the mathematical constants,
+// the last brackets of the name ("Speed of light in vacuum (m/s)": m/s).
+const UNIT_IN_NAME = ['Physical constants', 'Chemistry constants', 'Astronomical constants'];
+const UNITS = new Map();
+for (const category of MyConstantData.CATEGORIES) {
+  for (const constant of category.constants) {
+    let unit = constant.symbol.split('→')[1] ?? '';
+    if (!unit && UNIT_IN_NAME.includes(category.title)) {
+      // the last "(...)", which may itself hold brackets: "(J/(mol·K))"
+      unit = /\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*$/.exec(constant.name)?.[1] ?? '';
+    }
+    if (unit === 'ohm') unit = 'Ω';
+    if (unit && unit !== 'no unit') UNITS.set(MyConstantData.keyOf(constant), unit);
+  }
+}
+
+/**
+ * The unit of a built-in constant ("m/s"), or '' if it has none. The user's
+ * own constants have no unit: their value is whatever they wrote.
+ */
+MyConstantData.unitOf = (constant) => (constant?.builtin ? (UNITS.get(MyConstantData.keyOf(constant)) ?? '') : '');

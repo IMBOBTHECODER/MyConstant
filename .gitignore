@@ -2,6 +2,7 @@
 
 # Notes for AI coding assistants and myself; local only
 todo.md
+store-listing.md
 CLAUDE.md
 .claude/
 
@@ -17,6 +18,8 @@ desktop.ini
 *~
 
 # Packaged extension (the zip or xpi uploaded to the stores) and signing keys
+pack.ps1
+dist/
 *.zip
 *.xpi
 *.crx

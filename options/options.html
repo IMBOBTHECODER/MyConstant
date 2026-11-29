@@ -14,11 +14,6 @@
            (shared/settings.js). options.js loads and saves any control
            named that way, so adding a setting needs no new JS here. -->
       <form id="settings">
-        <label class="field">
-          <input type="checkbox" name="enabled" />
-          <span data-i18n>Enable the extension</span>
-        </label>
-
         <!-- Number base for built-in constants. Handled by options.js
              (not by `name`, because of the "Other" choice). -->
         <div class="field">
@@ -40,6 +35,25 @@
         </div>
         <p class="muted note" data-i18n>Applies to the built-in constants. Digits above 9 are written as the letters A–Z.</p>
         <p id="base-example" class="example"></p>
+
+        <!-- Long values shown as "3.141…3238" (switched on in the popup's
+             settings): how many digits after the point stay at each end -->
+        <div class="field"><span data-i18n>Shorten long values</span></div>
+        <label class="field">
+          <span data-i18n>Digits at the start</span>
+          <input type="number" name="shortenStart" min="1" max="50" step="1" />
+        </label>
+        <label class="field">
+          <span data-i18n>Digits at the end</span>
+          <input type="number" name="shortenEnd" min="1" max="50" step="1" />
+        </label>
+        <!-- What counts as long: values with fewer decimals are left whole -->
+        <label class="field">
+          <span data-i18n>Minimum decimals to shorten</span>
+          <input type="number" name="shortenFrom" min="1" max="100" step="1" />
+        </label>
+        <p class="muted note" data-i18n>Shows a long value by its first and last decimals. Only what is shown changes: the full value is still copied and inserted.</p>
+        <p id="shorten-example" class="example"></p>
       </form>
 
       <!-- Puts every setting back to its default; the user's own constants

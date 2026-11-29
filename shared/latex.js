@@ -192,12 +192,14 @@
     /**
      * The label for a constant's button: its `latex` drawn as maths when
      * there is one (or when a user-typed name is written in LaTeX), and
-     * the plain symbol otherwise or if the LaTeX cannot be read.
+     * the plain symbol otherwise or if the LaTeX cannot be read. One of the
+     * user's own constants saved as normal text (`text: true`) is always
+     * shown exactly as typed, so "my_var" keeps its underscore.
      */
     label(constant) {
       const source =
         constant.latex ||
-        (!constant.builtin && this.looksLikeLatex(constant.symbol) ? constant.symbol : null);
+        (!constant.builtin && !constant.text && this.looksLikeLatex(constant.symbol) ? constant.symbol : null);
       if (source) {
         try {
           return parse(source);

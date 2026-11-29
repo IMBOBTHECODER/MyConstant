@@ -102,6 +102,18 @@ h2 {
   gap: 6px;
 }
 
+/* The card and the pin button on its corner. */
+.card-slot {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+/* Keep the hovered constant's badges above its neighbours. */
+.card-slot:hover {
+  z-index: 1;
+}
+
 /* One constant: a plain button. The symbol on top, its name and value
    underneath, and a badge in the corner saying whether it is in the popup.
    Constants left out are drawn fainter. */
@@ -174,4 +186,61 @@ h2 {
   border-color: #2563eb;
   background: #2563eb;
   color: #fff;
+}
+
+/* Pin toggle inside the top-right corner (inside, so that it does not
+   touch the next card's badge), the same badge as in the popup
+   (popup/popup.css): faint until the constant is hovered, blue when the
+   pointer is on it, solid blue with a white pin once pinned. The icon is
+   assets/icons/pin.svg, used as a mask so it takes the text colour. */
+.card-pin {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, CanvasText 45%, Canvas);
+  border-radius: 50%;
+  background: Canvas;
+  color: CanvasText;
+  font-size: 11px;
+  line-height: 0;
+  opacity: 0.45;
+  transition: opacity 0.1s, transform 0.1s;
+}
+
+.card-slot:hover .card-pin,
+.card-pin:focus-visible {
+  opacity: 1;
+}
+
+.card-pin:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+  transform: scale(1.15);
+}
+
+.card-pin.is-pinned,
+.card-pin.is-pinned:hover {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+  opacity: 1;
+}
+
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
+.icon-pin {
+  -webkit-mask-image: url('../assets/icons/pin.svg');
+  mask-image: url('../assets/icons/pin.svg');
 }

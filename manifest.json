@@ -1,8 +1,10 @@
 {
   "manifest_version": 3,
   "name": "MyConstant",
-  "version": "0.0.1",
-  "description": "A Manifest V3 extension foundation.",
+  "version": "0.2.0",
+  "description": "196 mathematical and physical constants, one click away: copy from the toolbar, or type them into any page with a quick picker.",
+  "author": "IMBOBTHECODER",
+  "homepage_url": "https://github.com/IMBOBTHECODER/MyConstant",
 
   "icons": {
     "16": "assets/app/icon16.png",
@@ -49,7 +51,7 @@
 
   "browser_specific_settings": {
     "gecko": {
-      "id": "myconstant@example.com",
+      "id": "myconstant@imbobthecoder.github.io",
       "strict_min_version": "128.0",
       "data_collection_permissions": {
         "required": ["none"]

@@ -20,9 +20,21 @@ export const DEFAULT_SETTINGS = Object.freeze({
   // [{ symbol, value, name?, latex?, builtin? }]. Built-in ones keep the full-length
   // value and are cut to `precision` when shown.
   pinned: [],
-  // Decimal places kept when copying a built-in constant (0-30).
+  // Decimal places kept when copying a built-in constant (0-100).
   // See shared/format.js.
   precision: 8,
+  // Show long values by their first and last decimals only ("3.141…3238"):
+  // `shortenStart` digits after the point, "…", then the last `shortenEnd`
+  // (1-50 each), and only for values with at least `shortenFrom` decimals
+  // (1-100). These three are set on the advanced settings page. Only what is on screen
+  // changes; the full value is copied. See shared/format.js.
+  shorten: false,
+  shortenStart: 3,
+  shortenEnd: 4,
+  shortenFrom: 8,
+  // Whether a built-in constant is copied and inserted with its unit
+  // after it ("299792458 m/s"). See MyConstantFormat.withUnit.
+  withUnit: false,
   // How built-in constants are written: 'normal' (3.14159265) or
   // 'scientific' (3.14159265e0). See shared/format.js.
   notation: 'normal',
@@ -66,7 +78,8 @@ const DAY = 24 * 60 * 60 * 1000;
 const BIN_BYTES = 7000;
 export const BIN_NEARLY_FULL = 0.9;
 const bytes = (value) => new TextEncoder().encode(JSON.stringify(value)).length;
-const toStored = (e) => [e.symbol, e.value, e.removedAt];
+// A fourth item, 1, marks a name saved as normal text (not LaTeX).
+const toStored = (e) => (e.text ? [e.symbol, e.value, e.removedAt, 1] : [e.symbol, e.value, e.removedAt]);
 
 /** How full the bin is, from 0 to 1. */
 export const binFullness = (entries) =>
@@ -78,8 +91,9 @@ export const binDaysLeft = (entry, now = Date.now()) =>
   Math.max(1, entry.removedAt + BIN_DAYS - today(now));
 
 /**
- * The stored bin as [{ symbol, value, removedAt }] (removedAt = the day it
- * was removed, counted from 1970), without the entries whose BIN_DAYS have
+ * The stored bin as [{ symbol, value, removedAt, text? }] (removedAt = the
+ * day it was removed, counted from 1970; text = its name is normal text,
+ * not LaTeX), without the entries whose BIN_DAYS have
  * passed or that are not in the stored form.
  */
 export const liveBin = (stored, now = Date.now()) =>
@@ -92,13 +106,13 @@ export const liveBin = (stored, now = Date.now()) =>
         Number.isFinite(e[2]) &&
         today(now) - e[2] < BIN_DAYS
     )
-    .map(([symbol, value, removedAt]) => ({ symbol, value, removedAt }));
+    .map(([symbol, value, removedAt, text]) => ({ symbol, value, removedAt, ...(text === 1 && { text: true }) }));
 
 /** False for a constant so large that the bin could not hold it alone. */
 export const fitsInBin = (entry) => bytes([toStored(entry)]) <= BIN_BYTES;
 
 /** A bin entry for a constant removed now. */
-export const binEntry = ({ symbol, value }) => ({ symbol, value, removedAt: today() });
+export const binEntry = ({ symbol, value, text }) => ({ symbol, value, removedAt: today(), ...(text && { text: true }) });
 
 /** Entries (oldest first) in the form they are stored in, cut to fit. */
 export function packBin(entries) {

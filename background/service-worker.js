@@ -13,7 +13,7 @@ import '../shared/i18n.js'; // classic script: defines globalThis.MyConstantI18n
 import { DEFAULT_SETTINGS, getSettings, setSettings, emptyExpiredBin } from '../shared/settings.js';
 import { rememberLoadedFiles } from '../shared/fingerprint.js';
 
-const { CATEGORIES } = globalThis.MyConstantData;
+const { CATEGORIES, keyOf } = globalThis.MyConstantData;
 
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   // Note which files this load is running, so the popup can tell when the
@@ -103,9 +103,10 @@ migratePinned();
 /**
  * Brings stored pins up to date with the built-in list. A pinned built-in
  * constant is a copy holding the full-length value, `builtin: true` (so the
- * precision setting applies) and its `latex` label. Older pins held only a
- * shortened value; this upgrades them, and refreshes name / latex if the
- * built-in list changed.
+ * precision setting applies) and its `latex` label. Older pins held a
+ * shorter value (cut for display, or the 30 places stored before there were
+ * 100); this upgrades them, and refreshes name / latex if the built-in list
+ * changed.
  */
 async function migratePinned() {
   const { pinned, myConstants } = await getSettings();
@@ -114,14 +115,14 @@ async function migratePinned() {
   const next = pinned.map((pin) => {
     let match;
     if (pin.builtin) {
-      match = builtins.find((b) => b.symbol === pin.symbol && b.value === pin.value);
+      match = builtins.find((b) => keyOf(b) === keyOf(pin));
     } else {
       // One of the user's own constants: leave it exactly as typed.
       if (myConstants.some((c) => c.symbol === pin.symbol && c.value === pin.value)) return pin;
       match = builtins.find((b) => b.symbol === pin.symbol && b.value.startsWith(pin.value));
     }
     if (!match) return pin;
-    if (pin.builtin && pin.name === match.name && pin.latex === match.latex) return pin;
+    if (pin.builtin && pin.value === match.value && pin.name === match.name && pin.latex === match.latex) return pin;
     changed = true;
     return { ...match, builtin: true };
   });

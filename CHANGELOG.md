@@ -3,8 +3,43 @@
 What changed in MyConstant, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## v0.1.0 - 2026-11-26
+**Versions:** [0.2.0](#v0.2.0) · [0.1.0](#v0.1.0) · [0.0.1](#v0.0.1)
 
+---
+
+<a id="v0.2.0"></a>
+
+## v0.2.0 - 2026-11-27 &nbsp; <sub>`FEATURES` `IMPROVEMENTS` `DOCS`</sub>
+### Added
+ - Added text wrapping for constants
+ - Added new settings and advanced settings: Add the unit (off by default), Shorten long constants (off by default)
+ - Added descriptions under settings
+ - Added "Get it" section in README.md (Chrome Web Store, manual installation)
+ - Added author and homepage in the manifests
+ - Added unit conversion with highlight
+ - Added "What's new" in the popup
+ - Added a custom scrollbar in the popup and the quick picker
+ - Added pinning straight from the library
+ - Added a choice between LaTeX and normal text for the name of your own constants
+
+### Changed 
+ - Reworked README.md
+ - Increased precision library
+ - Reworked Settings
+ - Reworked CHANGELOG.md
+ - Updated the translation for all language
+ - Updated extension logo, extension description, and Firefox add-on ID in the manifests
+ - CHANGELOG.md is now packed with the extension (read by "What's new")
+ - The extension popup is widened
+
+### Removed
+ - Removed placeholder logo
+
+---
+
+<a id="v0.1.0"></a>
+
+## v0.1.0 - 2026-11-26 &nbsp; <sub>`FEATURES` `IMPROVEMENTS` `DOCS`</sub>
 ### Added
  - Added todo.md ("Before publishing" section in README.md)
  - Added CHANGELOG.md
@@ -20,4 +55,8 @@ What changed in MyConstant, newest first. The format follows
  - Removed redundant settings diagnostic information (Background)
  - Removed limit for length and size of own constant
 
-## v0.0.1 - 2026-11-24
+---
+
+<a id="v0.0.1"></a>
+
+## v0.0.1 - 2026-11-24 &nbsp; <sub>`INITIAL RELEASE`</sub>

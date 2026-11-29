@@ -4,6 +4,7 @@
 // persistent state lives in chrome.storage (see shared/settings.js).
 
 import { matchesExactly, matchesLoosely } from './search.js';
+import { parseChangelog } from './changelog.js';
 import {
   MODIFIER_HINT,
   formatShortcut,
@@ -52,6 +53,11 @@ let pinned = [];
 let precision = 8;
 let notation = 'normal';
 let base = 10;
+// The "show long values shortened" settings: { shorten, shortenStart, shortenEnd, shortenFrom }
+let shortening = {};
+
+// The "add the unit" setting: copy "299792458 m/s" rather than "299792458".
+let withUnit = false;
 
 // What is typed in the coefficient box (see MyConstantFormat.parseCoefficient),
 // or null. With one set, every constant is copied multiplied by it.
@@ -61,6 +67,9 @@ const shown = (constant) => MyConstantFormat.shown(constant, { precision, notati
 
 /** The text that is shown and copied for a constant. */
 const shownValue = (constant) => shown(constant).text;
+
+/** A value as put on screen: shortened if the setting says so. */
+const display = (value) => MyConstantFormat.display(value, shortening);
 
 /** "2 × π" while a coefficient applies to the constant, else just "π". */
 const withCoefficient = (constant, label) =>
@@ -94,6 +103,15 @@ function render(settings) {
     (c) => !MyConstantData.isIncluded(c, settings)
   );
   $('notation').value = notation;
+  shortening = {
+    shorten: settings.shorten === true,
+    shortenStart: settings.shortenStart,
+    shortenEnd: settings.shortenEnd,
+    shortenFrom: settings.shortenFrom,
+  };
+  $('shorten').checked = shortening.shorten;
+  withUnit = settings.withUnit === true;
+  $('with-unit').checked = withUnit;
   if (document.activeElement !== $('precision')) $('precision').value = precision;
   shortcut = resolveShortcut(settings.shortcut);
   renderShortcut();
@@ -116,6 +134,7 @@ function togglePin(constant) {
           name: constant.name,
           latex: constant.latex,
           builtin: constant.builtin,
+          ...(constant.text && { text: true }),
         },
       ];
   return setSettings({ pinned: next });
@@ -175,7 +194,7 @@ async function restoreFromBin(entry) {
       bin: packBin(bin.filter((c) => c !== entry)),
       myConstants: myConstants.some((c) => same(c, entry))
         ? myConstants
-        : [...myConstants, { symbol: entry.symbol, value: entry.value }],
+        : [...myConstants, { symbol: entry.symbol, value: entry.value, ...(entry.text && { text: true }) }],
     });
     say('bin-status', t('Restored {name}', { name: shortName(entry) }));
   } catch (err) {
@@ -265,7 +284,7 @@ function makeChip(constant, onRemove, onEdit) {
   const copy = document.createElement('button');
   copy.type = 'button';
   copy.append(MyConstantLatex.label(constant));
-  copy.title = `${scaledLabel}: ${value}`;
+  copy.title = `${scaledLabel}: ${display(value)}`;
   copy.setAttribute('aria-label', t('Copy {name}, {value}', { name: scaledLabel, value }));
   copy.addEventListener('click', () => copyConstant(constant));
   chip.append(copy);
@@ -400,6 +419,7 @@ function editMyConstant(index) {
   toggleAddForm(true, index);
   $('add-symbol').value = myConstants[index].symbol;
   $('add-value').value = myConstants[index].value;
+  $('add-kind').value = myConstants[index].text ? 'text' : 'latex';
   $('add-symbol').select();
 }
 
@@ -409,19 +429,22 @@ async function addConstant(event) {
   const symbol = $('add-symbol').value.trim();
   const value = $('add-value').value.trim();
   if (!symbol || !value) return;
+  // The name as normal text is stored as `text: true`; as LaTeX (the usual
+  // case) nothing extra is stored.
+  const entry = $('add-kind').value === 'text' ? { symbol, value, text: true } : { symbol, value };
   const old = editingIndex === null ? null : myConstants[editingIndex];
   try {
     if (old) {
       await setSettings({
-        myConstants: myConstants.map((c, i) => (i === editingIndex ? { ...c, symbol, value } : c)),
+        myConstants: myConstants.map((c, i) => (i === editingIndex ? entry : c)),
         // A pin is a copy, so change it too and it stays pinned — unless an
         // identical constant still exists, which the pin then belongs to.
         pinned: myConstants.some((c, i) => i !== editingIndex && same(c, old))
           ? pinned
-          : pinned.map((p) => (!p.builtin && same(p, old) ? { ...p, symbol, value } : p)),
+          : pinned.map((p) => (!p.builtin && same(p, old) ? entry : p)),
       });
     } else {
-      await setSettings({ myConstants: [...myConstants, { symbol, value }] });
+      await setSettings({ myConstants: [...myConstants, entry] });
     }
     toggleAddForm(false);
   } catch (err) {
@@ -430,11 +453,102 @@ async function addConstant(event) {
   }
 }
 
-/** Switches the popup between its 'main', 'settings' and 'bin' views. */
+/** Switches the popup between its 'main', 'settings', 'bin' and 'news' views. */
 function showView(name) {
   $('view-main').hidden = name !== 'main';
   $('view-settings').hidden = name !== 'settings';
   $('view-bin').hidden = name !== 'bin';
+  $('view-news').hidden = name !== 'news';
+}
+
+// --- What's new -----------------------------------------------------------
+// The versions in CHANGELOG.md (packed with the extension), read once per
+// popup; null until then.
+let changelog = null;
+
+/** "FEATURES" -> "Features": the form the dictionaries have. */
+const sentenceCase = (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+
+/** A date like "2026-11-27", written the way the interface language does. */
+function longDate(date) {
+  try {
+    return new Date(`${date}T00:00:00`).toLocaleDateString(MyConstantI18n.language, { dateStyle: 'medium' });
+  } catch {
+    return date; // a language code the browser does not know
+  }
+}
+
+/**
+ * Draws the "What's new" view. The headings, the tags and the dates follow
+ * the interface language; the entries are shown as CHANGELOG.md has them.
+ */
+async function renderNews() {
+  const list = $('news-list');
+  try {
+    if (!changelog) {
+      const response = await fetch(chrome.runtime.getURL('CHANGELOG.md'));
+      if (!response.ok) throw new Error(String(response.status));
+      changelog = parseChangelog(await response.text());
+    }
+  } catch {
+    changelog = null;
+  }
+  list.replaceChildren();
+  $('news-error').hidden = Boolean(changelog?.length);
+  const installed = chrome.runtime.getManifest().version;
+  for (const entry of changelog ?? []) {
+    const block = document.createElement('section');
+    block.className = 'news-version';
+
+    const head = document.createElement('div');
+    head.className = 'news-head';
+    const number = document.createElement('strong');
+    number.textContent = `v${entry.version}`;
+    head.append(number);
+    if (entry.date) {
+      const date = document.createElement('time');
+      date.className = 'muted';
+      date.dateTime = entry.date;
+      date.textContent = longDate(entry.date);
+      head.append(date);
+    }
+    block.append(head);
+
+    const tags = document.createElement('div');
+    tags.className = 'news-tags';
+    if (entry.version === installed) {
+      const mark = document.createElement('span');
+      mark.className = 'is-installed';
+      const word = document.createElement('b');
+      word.textContent = t('Installed');
+      mark.append(word);
+      tags.append(mark);
+    }
+    for (const tag of entry.tags) {
+      const mark = document.createElement('span');
+      mark.textContent = t(sentenceCase(tag));
+      tags.append(mark);
+    }
+    if (tags.childElementCount) block.append(tags);
+
+    for (const group of entry.groups) {
+      if (!group.items.length) continue;
+      const title = document.createElement('h2');
+      title.textContent = t(group.title);
+      const items = document.createElement('ul');
+      // is-added, is-changed, is-removed: the sign before each entry
+      items.className = `is-${group.title.toLowerCase().replace(/[^a-z]/g, '')}`;
+      for (const text of group.items) {
+        const item = document.createElement('li');
+        const words = document.createElement('span');
+        words.textContent = text;
+        item.append(words);
+        items.append(item);
+      }
+      block.append(title, items);
+    }
+    list.append(block);
+  }
 }
 
 // --- Quick picker shortcut ---------------------------------------------
@@ -523,8 +637,11 @@ async function copyConstant(constant) {
   const value = shownValue(constant);
   const status = $('copy-status');
   try {
-    await navigator.clipboard.writeText(value);
-    status.textContent = t('Copied {symbol} = {value}', { symbol, value });
+    await navigator.clipboard.writeText(MyConstantFormat.withUnit(value, constant, { withUnit }));
+    status.textContent = t('Copied {symbol} = {value}', {
+      symbol,
+      value: MyConstantFormat.withUnit(display(value), constant, { withUnit }),
+    });
     MyConstantUsage.record(constant); // feeds the quick picker's "most used"
   } catch (err) {
     status.textContent = t('Copy failed: {error}', { error: err.message });
@@ -554,6 +671,7 @@ async function init() {
 
   $('enabled').addEventListener('change', (e) => setSettings({ enabled: e.target.checked }));
   $('keep-open').addEventListener('change', (e) => setSettings({ keepOpen: e.target.checked }));
+  $('with-unit').addEventListener('change', (e) => setSettings({ withUnit: e.target.checked }));
   $('picker-action').addEventListener('change', (e) => setSettings({ pickerAction: e.target.value }));
   $('precision').addEventListener('change', (e) => {
     const value = clampPrecision(e.target.valueAsNumber);
@@ -561,6 +679,7 @@ async function init() {
     setSettings({ precision: value });
   });
   $('notation').addEventListener('change', (e) => setSettings({ notation: e.target.value }));
+  $('shorten').addEventListener('change', (e) => setSettings({ shorten: e.target.checked }));
   $('search').addEventListener('input', (e) => {
     query = e.target.value;
     renderSections();
@@ -576,6 +695,11 @@ async function init() {
   $('add-cancel').addEventListener('click', () => toggleAddForm(false));
   $('add-form').addEventListener('submit', addConstant);
   $('open-library').addEventListener('click', openLibrary);
+  $('open-news').addEventListener('click', () => {
+    showView('news');
+    renderNews();
+  });
+  $('close-news').addEventListener('click', () => showView('main'));
   $('open-settings').addEventListener('click', () => showView('settings'));
   $('close-settings').addEventListener('click', () => showView('main'));
   $('open-bin').addEventListener('click', () => showView('bin'));

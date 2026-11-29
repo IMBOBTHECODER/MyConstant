@@ -45,8 +45,48 @@
   mask-image: url('../assets/icons/trash-2.svg');
 }
 
+.icon-sparkles {
+  -webkit-mask-image: url('../assets/icons/sparkles.svg');
+  mask-image: url('../assets/icons/sparkles.svg');
+}
+
+/* The popup's own scrollbar instead of the system's wide one: a thin
+   square bar in the text colour, lighter until the pointer is on it. The
+   first two properties are the standard ones (Firefox, and Chromium when
+   it has no ::-webkit-scrollbar rules to follow). */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, CanvasText 40%, Canvas) transparent;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 0;
+    background: color-mix(in srgb, CanvasText 35%, Canvas);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, CanvasText 60%, Canvas);
+  }
+}
+
 body {
-  min-width: 260px;
+  width: 360px;
   margin: 0;
   font: 13px/1.4 system-ui, sans-serif;
 }
@@ -74,7 +114,8 @@ button.link:hover {
   opacity: 1;
 }
 
-/* Icon-only button (the settings cog), pushed to the right of the header. */
+/* Icon-only buttons ("What's new" and the settings cog), pushed to the
+   right of the header. */
 .icon-button {
   display: grid;
   place-items: center;
@@ -96,6 +137,11 @@ button.link:hover {
 .icon-button .icon {
   width: 20px;
   height: 20px;
+}
+
+/* Only the first of the two takes the free space; the cog sits beside it. */
+.icon-button + .icon-button {
+  margin-left: 0;
 }
 
 header {
@@ -172,6 +218,105 @@ section {
 .bin-list .bin-left {
   grid-column: 1 / -1;
   font-size: 12px;
+}
+
+/* "What's new" view: one block per version, a line between them. */
+.news {
+  display: grid;
+  gap: 12px;
+}
+
+.news-version {
+  display: grid;
+  gap: 6px;
+}
+
+.news-version + .news-version {
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.news-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.news-head strong {
+  font-size: 15px;
+}
+
+/* The date, at the far right of the version's line. */
+.news-head time {
+  margin-left: auto;
+  font-size: 12px;
+}
+
+/* Small boxed words: "Installed" and the kinds of change in the version. */
+.news-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.news-tags span {
+  padding: 0 5px;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.news-tags .is-installed {
+  border-color: currentColor;
+  background: currentColor;
+}
+
+/* The word inside takes the page's colour, on the text-coloured box. */
+.news-tags .is-installed b {
+  color: Canvas;
+}
+
+.news-version h2 {
+  margin-top: 4px;
+}
+
+.news-version ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each entry starts with the sign of its group: + added, ~ changed,
+   − removed. */
+.news-version li {
+  display: grid;
+  grid-template-columns: 0.8em 1fr;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+
+.news-version li::before {
+  content: '·';
+  font-weight: 600;
+  text-align: center;
+  opacity: 0.65;
+}
+
+.news-version .is-added li::before {
+  content: '+';
+}
+
+.news-version .is-changed li::before {
+  content: '~';
+}
+
+.news-version .is-removed li::before {
+  content: '−';
 }
 
 h2 {
@@ -358,6 +503,11 @@ h2 {
   font: inherit;
 }
 
+.add-form select {
+  padding: 4px 6px;
+  font: inherit;
+}
+
 .add-actions {
   display: flex;
   gap: 6px;
@@ -468,6 +618,7 @@ math {
 /* Sticks to the bottom edge, so the "Copied ..." message is visible
    however far the list is scrolled. */
 .copy-status {
+  overflow-wrap: anywhere; /* a value can be 100 digits without a space */
   position: sticky;
   bottom: 0;
   z-index: 2;

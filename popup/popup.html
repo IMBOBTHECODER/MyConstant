@@ -12,6 +12,10 @@
       <header>
         <h1 id="name">MyConstant</h1>
         <span id="version" class="muted"></span>
+        <!-- Opens the "What's new" view. Icon file: assets/icons/sparkles.svg -->
+        <button type="button" id="open-news" class="icon-button" title="What's new" aria-label="What's new" data-i18n-attr="title aria-label">
+          <span class="icon icon-sparkles"></span>
+        </button>
         <!-- Icon file: assets/icons/settings.svg -->
         <button type="button" id="open-settings" class="icon-button" title="Settings" aria-label="Settings" data-i18n-attr="title aria-label">
           <span class="icon icon-settings"></span>
@@ -62,6 +66,12 @@
         <form id="add-form" class="add-form" hidden>
           <input id="add-symbol" type="text" placeholder="Name (e.g. g, or LaTeX: m_e)" data-i18n-attr="placeholder" required />
           <input id="add-value" type="text" placeholder="Value (e.g. 9.80665)" data-i18n-attr="placeholder" required />
+          <!-- How the name is shown: drawn as maths (LaTeX), or exactly as
+               typed. Saved with the constant, not as a setting. -->
+          <select id="add-kind" aria-label="How the name is written" data-i18n-attr="aria-label">
+            <option value="latex" data-i18n>Name: LaTeX</option>
+            <option value="text" data-i18n>Name: normal text</option>
+          </select>
           <div class="add-actions">
             <button type="submit" data-i18n>Save</button>
             <button type="button" id="add-cancel" data-i18n>Cancel</button>
@@ -96,6 +106,18 @@
       <p id="bin-status" class="copy-status" role="status"></p>
     </main>
 
+    <!-- "What's new" view: what changed in each version, newest first. The
+         list is built by popup.js from CHANGELOG.md (read by changelog.js),
+         so the entries are in English, as written there. -->
+    <main id="view-news" hidden>
+      <header>
+        <h1 data-i18n>What's new</h1>
+        <button type="button" id="close-news" class="link" data-i18n>← Back</button>
+      </header>
+      <div id="news-list" class="news"></div>
+      <p id="news-error" class="muted empty" data-i18n hidden>Could not load the list of changes.</p>
+    </main>
+
     <!-- Settings view (inside the popup). Everyday settings live here;
          "Advanced settings" opens the full options page. -->
     <main id="view-settings" hidden>
@@ -111,16 +133,26 @@
         <select id="language" class="select"></select>
       </label>
 
+      <!-- Whether built-in constants are copied and inserted with their
+           unit after them (see MyConstantFormat.withUnit) -->
       <label class="row">
-        <span data-i18n>Enabled</span>
+        <span data-i18n>Add the unit</span>
+        <input type="checkbox" id="with-unit" />
+      </label>
+      <p class="muted hint" data-i18n>Copies and inserts “299792458 m/s” instead of “299792458”. Built-in constants only.</p>
+
+      <label class="row">
+        <span data-i18n>Quick picker on web pages</span>
         <input type="checkbox" id="enabled" />
       </label>
+      <p class="muted hint" data-i18n>When off, the shortcut and the right-click menu do nothing on pages. The popup still works.</p>
 
       <!-- How many decimal places built-in constants are copied with -->
       <label class="row">
         <span data-i18n>Decimal places</span>
-        <input type="number" id="precision" class="number" min="0" max="30" step="1" />
+        <input type="number" id="precision" class="number" min="0" max="100" step="1" />
       </label>
+      <p class="muted hint" data-i18n>Digits after the point in built-in constants (0–100). The rest is cut off, not rounded.</p>
 
       <!-- How built-in constants are written -->
       <label class="row">
@@ -131,11 +163,19 @@
         </select>
       </label>
 
+      <!-- Long values shown as "3.141…3238" (the full value is still
+           copied). How many digits stay is set on the advanced page. -->
+      <label class="row">
+        <span data-i18n>Shorten long values</span>
+        <input type="checkbox" id="shorten" />
+      </label>
+      <p class="muted hint" data-i18n>Shows 3.141…3238 on screen. The full value is still copied.</p>
+
       <!-- Keyboard shortcut that opens the quick picker (the small window
            at the mouse pointer, see content/content-script.js). Click the
            key to record a new one. -->
       <div class="row shortcut-row">
-        <span data-i18n>Quick picker</span>
+        <span data-i18n>Picker shortcut</span>
         <button type="button" id="shortcut" class="shortcut-key" title="Click, then press the new shortcut" data-i18n-attr="title">…</button>
       </div>
       <p id="shortcut-hint" class="muted hint" role="status"></p>
@@ -144,20 +184,22 @@
 
       <!-- Whether the quick picker stays open after a constant is clicked -->
       <label class="row">
-        <span data-i18n>Keep quick picker open after copying</span>
+        <span data-i18n>Keep picker open</span>
         <input type="checkbox" id="keep-open" />
       </label>
+      <p class="muted hint" data-i18n>After a click, the quick picker stays open for the next constant.</p>
 
       <!-- What a click in the quick picker does: type the constant into
            the page's text field, copy it, or both -->
       <label class="row">
-        <span data-i18n>When a constant is clicked in the quick picker</span>
+        <span data-i18n>Clicking in the picker</span>
         <select id="picker-action" class="select">
           <option value="both" data-i18n>Insert and copy</option>
           <option value="insert" data-i18n>Insert only</option>
           <option value="copy" data-i18n>Copy only</option>
         </select>
       </label>
+      <p class="muted hint" data-i18n>“Insert” types the constant into the text field you were in.</p>
 
       <!-- Whether the quick picker can be used in the current tab (the
            popup asks the content script there). -->

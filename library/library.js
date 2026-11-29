@@ -12,6 +12,10 @@
 //   hidden  core constants the user switched off
 // Storing only the differences from the default means a constant added to
 // the core set in a later version shows up for everyone.
+//
+// Each constant also has a pin button, the same as in the popup: a pinned
+// constant sits at the top of the popup (and in the quick picker) whether
+// or not it is included here. Pins are the `pinned` setting.
 
 import { matchesExactly, matchesLoosely } from '../popup/search.js';
 import { getSettings, setSettings, onSettingsChanged } from '../shared/settings.js';
@@ -58,6 +62,30 @@ async function setIncluded(constants, on) {
   }
 }
 
+// Pins are copies of the constant (see `pinned` in shared/settings.js);
+// the same one is recognised by its symbol and full value, as in the popup.
+const samePin = (a, b) => a.symbol === b.symbol && a.value === b.value;
+const pins = () => (Array.isArray(settings.pinned) ? settings.pinned : []);
+const isPinned = (constant) => pins().some((p) => samePin(p, constant));
+
+/** Pins the constant to the top of the popup, or takes the pin off. */
+async function togglePin(constant) {
+  const pinned = isPinned(constant)
+    ? pins().filter((p) => !samePin(p, constant))
+    : [...pins(), { symbol: constant.symbol, value: constant.value, name: constant.name, latex: constant.latex, builtin: true }];
+  settings = { ...settings, pinned };
+  render();
+  try {
+    await setSettings({ pinned });
+  } catch (err) {
+    $('summary').textContent = t('Could not save: {error}', { error: err.message });
+  }
+}
+
+/**
+ * One constant: the card (a button that adds it to the popup or takes it
+ * out) and, on its top-right corner, the pin button.
+ */
 function makeCard(constant) {
   const on = isIncluded(constant, settings);
   const card = el('button', on ? 'card is-included' : 'card');
@@ -69,11 +97,24 @@ function makeCard(constant) {
   const symbol = el('span', 'card-symbol');
   symbol.append(MyConstantLatex.label(constant));
   const text = el('span', 'card-text');
-  text.append(el('span', 'card-name', constant.name), el('span', 'card-value', shownValue(constant)));
+  text.append(el('span', 'card-name', constant.name), el('span', 'card-value', MyConstantFormat.display(shownValue(constant), settings)));
   card.append(symbol, text, el('span', 'card-state', on ? '✓' : '+'));
 
   card.addEventListener('click', () => setIncluded([constant], !on));
-  return card;
+
+  const pinnedNow = isPinned(constant);
+  const pin = el('button', pinnedNow ? 'card-pin is-pinned' : 'card-pin');
+  pin.type = 'button';
+  pin.dataset.pin = keyOf(constant);
+  pin.setAttribute('aria-pressed', String(pinnedNow));
+  pin.title = t(pinnedNow ? 'Unpin {name}' : 'Pin {name}', { name: constant.name });
+  pin.setAttribute('aria-label', pin.title);
+  pin.append(el('span', 'icon icon-pin'));
+  pin.addEventListener('click', () => togglePin(constant));
+
+  const slot = el('div', 'card-slot');
+  slot.append(card, pin);
+  return slot;
 }
 
 function makeSection(category, shown) {
@@ -113,8 +154,10 @@ function render() {
   const loose = searching && !ALL.some(exact);
   const matches = !searching ? () => true : loose ? (c) => matchesLoosely(searchTexts(c), query) : exact;
 
-  // Rebuilding the list drops keyboard focus; put it back on the same card.
+  // Rebuilding the list drops keyboard focus; put it back on the same card
+  // (or the same pin button).
   const focusedKey = document.activeElement?.dataset?.key;
+  const focusedPin = document.activeElement?.dataset?.pin;
 
   const sections = [];
   let found = 0;
@@ -135,6 +178,9 @@ function render() {
 
   if (focusedKey) {
     [...document.querySelectorAll('.card')].find((card) => card.dataset.key === focusedKey)?.focus();
+  }
+  if (focusedPin) {
+    [...document.querySelectorAll('.card-pin')].find((pin) => pin.dataset.pin === focusedPin)?.focus();
   }
 }
 

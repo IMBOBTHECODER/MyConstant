@@ -13,7 +13,7 @@
 (() => {
   // Symbol and full-length value together identify a built-in constant
   // (two constants share the symbol "G").
-  const keyOf = (constant) => `${constant.symbol}|${constant.value}`;
+  const { keyOf } = MyConstantData;
 
   async function readCounts() {
     const { usage } = await chrome.storage.local.get({ usage: {} });

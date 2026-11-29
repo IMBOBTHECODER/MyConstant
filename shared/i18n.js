@@ -47,6 +47,9 @@
       'None yet. Press “+ Add” to create one.': 'Chưa có. Bấm “+ Thêm” để tạo.',
       'Name (e.g. g, or LaTeX: m_e)': 'Tên (vd: g, hoặc LaTeX: m_e)',
       'Value (e.g. 9.80665)': 'Giá trị (vd: 9.80665)',
+      'How the name is written': 'Cách viết tên',
+      'Name: LaTeX': 'Tên: LaTeX',
+      'Name: normal text': 'Tên: văn bản thường',
       'Save': 'Lưu',
       'Cancel': 'Hủy',
       'Mathematical constants': 'Hằng số toán học',
@@ -81,18 +84,57 @@
       'More constants…': 'Thêm hằng số…',
       '{count} more in the library': 'Còn {count} hằng số trong thư viện',
 
+      // Popup: "What's new" view (the entries themselves come from
+      // CHANGELOG.md and stay in English)
+      "What's new": 'Có gì mới',
+      'Added': 'Đã thêm',
+      'Changed': 'Đã thay đổi',
+      'Removed': 'Đã gỡ bỏ',
+      'Features': 'Tính năng',
+      'Improvements': 'Cải tiến',
+      'Docs': 'Tài liệu',
+      'Initial release': 'Bản phát hành đầu tiên',
+      'Installed': 'Đã cài',
+      'Could not load the list of changes.': 'Không tải được danh sách thay đổi.',
+
       // Popup: settings view
       '← Back': '← Quay lại',
-      'Enabled': 'Bật',
+      'Add the unit': 'Thêm đơn vị',
+      'Copies and inserts “299792458 m/s” instead of “299792458”. Built-in constants only.':
+        'Sao chép và chèn “299792458 m/s” thay vì “299792458”. Chỉ áp dụng cho hằng số có sẵn.',
       'Decimal places': 'Số chữ số thập phân',
       'Notation': 'Dạng số',
       'Normal (3.1415)': 'Thường (3.1415)',
       'Scientific (3.1415e0)': 'Khoa học (3.1415e0)',
       'Language': 'Ngôn ngữ',
       'Auto (browser language)': 'Tự động (theo trình duyệt)',
-      'Quick picker': 'Bảng chọn nhanh',
-      'Keep quick picker open after copying': 'Giữ bảng chọn nhanh mở sau khi sao chép',
-      'When a constant is clicked in the quick picker': 'Khi bấm trong bảng chọn nhanh',
+      'Quick picker on web pages':
+        'Bảng chọn nhanh trên trang web',
+      'When off, the shortcut and the right-click menu do nothing on pages. The popup still works.':
+        'Khi tắt, phím tắt và menu chuột phải không làm gì trên trang. Cửa sổ bật lên vẫn dùng được.',
+      'Digits after the point in built-in constants (0–100). The rest is cut off, not rounded.':
+        'Số chữ số sau dấu thập phân của hằng số có sẵn (0–100). Phần còn lại bị cắt bỏ, không làm tròn.',
+      'Shorten long values':
+        'Rút gọn giá trị dài',
+      'Shows 3.141…3238 on screen. The full value is still copied.':
+        'Hiển thị 3.141…3238 trên màn hình. Giá trị đầy đủ vẫn được sao chép.',
+      'Picker shortcut':
+        'Phím tắt bảng chọn',
+      'Keep picker open':
+        'Giữ bảng chọn mở',
+      'After a click, the quick picker stays open for the next constant.':
+        'Sau khi bấm, bảng chọn nhanh vẫn mở để chọn hằng số tiếp theo.',
+      'Clicking in the picker':
+        'Khi bấm trong bảng chọn',
+      '“Insert” types the constant into the text field you were in.':
+        '“Chèn” gõ hằng số vào ô văn bản bạn đang dùng.',
+      'Digits at the start':
+        'Số chữ số ở đầu',
+      'Digits at the end':
+        'Số chữ số ở cuối',
+      'Shows a long value by its first and last decimals. Only what is shown changes: the full value is still copied and inserted.':
+        'Hiển thị giá trị dài bằng các chữ số thập phân đầu và cuối. Chỉ phần hiển thị thay đổi: giá trị đầy đủ vẫn được sao chép và chèn.',
+      'Minimum decimals to shorten': 'Số chữ số thập phân tối thiểu để rút gọn',
       'Insert and copy': 'Chèn và sao chép',
       'Insert only': 'Chỉ chèn',
       'Copy only': 'Chỉ sao chép',
@@ -167,7 +209,6 @@
 
       // Options page
       '{name} — Settings': '{name} — Cài đặt',
-      'Enable the extension': 'Bật tiện ích',
       'Saved': 'Đã lưu',
       'Reset to defaults': 'Đặt lại mặc định',
       'Click again to confirm': 'Bấm lần nữa để xác nhận',
@@ -253,6 +294,9 @@
         'Aún no hay ninguna. Pulsa «+ Añadir» para crear una.',
       'Name (e.g. g, or LaTeX: m_e)': 'Nombre (p. ej. g, o LaTeX: m_e)',
       'Value (e.g. 9.80665)': 'Valor (p. ej. 9.80665)',
+      'How the name is written': 'Cómo está escrito el nombre',
+      'Name: LaTeX': 'Nombre: LaTeX',
+      'Name: normal text': 'Nombre: texto normal',
       'Save': 'Guardar',
       'Cancel': 'Cancelar',
       'Mathematical constants': 'Constantes matemáticas',
@@ -287,19 +331,57 @@
       'More constants…': 'Más constantes…',
       '{count} more in the library': '{count} más en la biblioteca',
 
+      // Popup: "What's new" view (the entries themselves come from
+      // CHANGELOG.md and stay in English)
+      "What's new": 'Novedades',
+      'Added': 'Añadido',
+      'Changed': 'Cambiado',
+      'Removed': 'Eliminado',
+      'Features': 'Funciones',
+      'Improvements': 'Mejoras',
+      'Docs': 'Documentación',
+      'Initial release': 'Primera versión',
+      'Installed': 'Instalada',
+      'Could not load the list of changes.': 'No se pudo cargar la lista de cambios.',
+
       // Popup: settings view
       '← Back': '← Volver',
-      'Enabled': 'Activada',
+      'Add the unit': 'Añadir la unidad',
+      'Copies and inserts “299792458 m/s” instead of “299792458”. Built-in constants only.':
+        'Copia e inserta “299792458 m/s” en lugar de “299792458”. Solo para las constantes integradas.',
       'Decimal places': 'Decimales',
       'Notation': 'Notación',
       'Normal (3.1415)': 'Normal (3.1415)',
       'Scientific (3.1415e0)': 'Científica (3.1415e0)',
       'Language': 'Idioma',
       'Auto (browser language)': 'Automático (idioma del navegador)',
-      'Quick picker': 'Selector rápido',
-      'Keep quick picker open after copying':
-        'Mantener abierto el selector rápido después de copiar',
-      'When a constant is clicked in the quick picker': 'Al hacer clic en el selector rápido',
+      'Quick picker on web pages':
+        'Selector rápido en páginas web',
+      'When off, the shortcut and the right-click menu do nothing on pages. The popup still works.':
+        'Si está desactivado, el atajo y el menú contextual no hacen nada en las páginas. La ventana emergente sigue funcionando.',
+      'Digits after the point in built-in constants (0–100). The rest is cut off, not rounded.':
+        'Dígitos tras la coma en las constantes integradas (0–100). El resto se corta, no se redondea.',
+      'Shorten long values':
+        'Abreviar valores largos',
+      'Shows 3.141…3238 on screen. The full value is still copied.':
+        'Muestra 3.141…3238 en pantalla. Se sigue copiando el valor completo.',
+      'Picker shortcut':
+        'Atajo del selector',
+      'Keep picker open':
+        'Mantener el selector abierto',
+      'After a click, the quick picker stays open for the next constant.':
+        'Tras un clic, el selector rápido sigue abierto para la siguiente constante.',
+      'Clicking in the picker':
+        'Al hacer clic en el selector',
+      '“Insert” types the constant into the text field you were in.':
+        '«Insertar» escribe la constante en el campo de texto en el que estabas.',
+      'Digits at the start':
+        'Dígitos al principio',
+      'Digits at the end':
+        'Dígitos al final',
+      'Shows a long value by its first and last decimals. Only what is shown changes: the full value is still copied and inserted.':
+        'Muestra un valor largo por sus primeros y últimos decimales. Solo cambia lo que se muestra: el valor completo se sigue copiando e insertando.',
+      'Minimum decimals to shorten': 'Decimales mínimos para abreviar',
       'Insert and copy': 'Insertar y copiar',
       'Insert only': 'Solo insertar',
       'Copy only': 'Solo copiar',
@@ -374,7 +456,6 @@
 
       // Options page
       '{name} — Settings': '{name} — Ajustes',
-      'Enable the extension': 'Activar la extensión',
       'Saved': 'Guardado',
       'Reset to defaults': 'Restablecer valores predeterminados',
       'Click again to confirm': 'Haz clic de nuevo para confirmar',
@@ -461,6 +542,9 @@
         'Aucune pour l’instant. Appuyez sur « + Ajouter » pour en créer une.',
       'Name (e.g. g, or LaTeX: m_e)': 'Nom (p. ex. g, ou LaTeX : m_e)',
       'Value (e.g. 9.80665)': 'Valeur (p. ex. 9.80665)',
+      'How the name is written': 'Comment le nom est écrit',
+      'Name: LaTeX': 'Nom : LaTeX',
+      'Name: normal text': 'Nom : texte normal',
       'Save': 'Enregistrer',
       'Cancel': 'Annuler',
       'Mathematical constants': 'Constantes mathématiques',
@@ -495,18 +579,57 @@
       'More constants…': 'Plus de constantes…',
       '{count} more in the library': '{count} de plus dans la bibliothèque',
 
+      // Popup: "What's new" view (the entries themselves come from
+      // CHANGELOG.md and stay in English)
+      "What's new": 'Nouveautés',
+      'Added': 'Ajouté',
+      'Changed': 'Modifié',
+      'Removed': 'Supprimé',
+      'Features': 'Fonctionnalités',
+      'Improvements': 'Améliorations',
+      'Docs': 'Documentation',
+      'Initial release': 'Première version',
+      'Installed': 'Installée',
+      'Could not load the list of changes.': 'Impossible de charger la liste des changements.',
+
       // Popup: settings view
       '← Back': '← Retour',
-      'Enabled': 'Activée',
+      'Add the unit': 'Ajouter l’unité',
+      'Copies and inserts “299792458 m/s” instead of “299792458”. Built-in constants only.':
+        'Copie et insère « 299792458 m/s » au lieu de « 299792458 ». Constantes intégrées uniquement.',
       'Decimal places': 'Décimales',
       'Notation': 'Notation',
       'Normal (3.1415)': 'Normale (3.1415)',
       'Scientific (3.1415e0)': 'Scientifique (3.1415e0)',
       'Language': 'Langue',
       'Auto (browser language)': 'Automatique (langue du navigateur)',
-      'Quick picker': 'Sélecteur rapide',
-      'Keep quick picker open after copying': 'Garder le sélecteur rapide ouvert après la copie',
-      'When a constant is clicked in the quick picker': 'Au clic dans le sélecteur rapide',
+      'Quick picker on web pages':
+        'Sélecteur rapide sur les pages web',
+      'When off, the shortcut and the right-click menu do nothing on pages. The popup still works.':
+        'Désactivé, le raccourci et le menu contextuel ne font rien sur les pages. La fenêtre de l’extension fonctionne toujours.',
+      'Digits after the point in built-in constants (0–100). The rest is cut off, not rounded.':
+        'Chiffres après la virgule des constantes intégrées (0–100). Le reste est coupé, pas arrondi.',
+      'Shorten long values':
+        'Abréger les valeurs longues',
+      'Shows 3.141…3238 on screen. The full value is still copied.':
+        'Affiche 3.141…3238 à l’écran. La valeur complète est toujours copiée.',
+      'Picker shortcut':
+        'Raccourci du sélecteur',
+      'Keep picker open':
+        'Garder le sélecteur ouvert',
+      'After a click, the quick picker stays open for the next constant.':
+        'Après un clic, le sélecteur rapide reste ouvert pour la constante suivante.',
+      'Clicking in the picker':
+        'Clic dans le sélecteur',
+      '“Insert” types the constant into the text field you were in.':
+        '« Insérer » saisit la constante dans le champ de texte où vous étiez.',
+      'Digits at the start':
+        'Chiffres au début',
+      'Digits at the end':
+        'Chiffres à la fin',
+      'Shows a long value by its first and last decimals. Only what is shown changes: the full value is still copied and inserted.':
+        'Affiche une valeur longue par ses premières et dernières décimales. Seul l’affichage change : la valeur complète est toujours copiée et insérée.',
+      'Minimum decimals to shorten': 'Décimales minimales pour abréger',
       'Insert and copy': 'Insérer et copier',
       'Insert only': 'Insérer seulement',
       'Copy only': 'Copier seulement',
@@ -581,7 +704,6 @@
 
       // Options page
       '{name} — Settings': '{name} — Paramètres',
-      'Enable the extension': 'Activer l’extension',
       'Saved': 'Enregistré',
       'Reset to defaults': 'Rétablir les valeurs par défaut',
       'Click again to confirm': 'Cliquez de nouveau pour confirmer',
@@ -667,6 +789,9 @@
         'Noch keine. Drücke „+ Hinzufügen“, um eine zu erstellen.',
       'Name (e.g. g, or LaTeX: m_e)': 'Name (z. B. g, oder LaTeX: m_e)',
       'Value (e.g. 9.80665)': 'Wert (z. B. 9.80665)',
+      'How the name is written': 'Wie der Name geschrieben ist',
+      'Name: LaTeX': 'Name: LaTeX',
+      'Name: normal text': 'Name: normaler Text',
       'Save': 'Speichern',
       'Cancel': 'Abbrechen',
       'Mathematical constants': 'Mathematische Konstanten',
@@ -701,18 +826,57 @@
       'More constants…': 'Weitere Konstanten…',
       '{count} more in the library': '{count} weitere in der Bibliothek',
 
+      // Popup: "What's new" view (the entries themselves come from
+      // CHANGELOG.md and stay in English)
+      "What's new": 'Neuigkeiten',
+      'Added': 'Hinzugefügt',
+      'Changed': 'Geändert',
+      'Removed': 'Entfernt',
+      'Features': 'Funktionen',
+      'Improvements': 'Verbesserungen',
+      'Docs': 'Dokumentation',
+      'Initial release': 'Erste Version',
+      'Installed': 'Installiert',
+      'Could not load the list of changes.': 'Die Liste der Änderungen konnte nicht geladen werden.',
+
       // Popup: settings view
       '← Back': '← Zurück',
-      'Enabled': 'Aktiviert',
+      'Add the unit': 'Einheit anfügen',
+      'Copies and inserts “299792458 m/s” instead of “299792458”. Built-in constants only.':
+        'Kopiert und fügt „299792458 m/s“ statt „299792458“ ein. Nur für eingebaute Konstanten.',
       'Decimal places': 'Dezimalstellen',
       'Notation': 'Schreibweise',
       'Normal (3.1415)': 'Normal (3.1415)',
       'Scientific (3.1415e0)': 'Wissenschaftlich (3.1415e0)',
       'Language': 'Sprache',
       'Auto (browser language)': 'Automatisch (Browsersprache)',
-      'Quick picker': 'Schnellauswahl',
-      'Keep quick picker open after copying': 'Schnellauswahl nach dem Kopieren geöffnet lassen',
-      'When a constant is clicked in the quick picker': 'Beim Klick in der Schnellauswahl',
+      'Quick picker on web pages':
+        'Schnellauswahl auf Webseiten',
+      'When off, the shortcut and the right-click menu do nothing on pages. The popup still works.':
+        'Wenn aus, bewirken Tastenkürzel und Rechtsklick-Menü auf Seiten nichts. Das Popup funktioniert weiterhin.',
+      'Digits after the point in built-in constants (0–100). The rest is cut off, not rounded.':
+        'Nachkommastellen der integrierten Konstanten (0–100). Der Rest wird abgeschnitten, nicht gerundet.',
+      'Shorten long values':
+        'Lange Werte kürzen',
+      'Shows 3.141…3238 on screen. The full value is still copied.':
+        'Zeigt 3.141…3238 an. Kopiert wird weiterhin der vollständige Wert.',
+      'Picker shortcut':
+        'Tastenkürzel der Auswahl',
+      'Keep picker open':
+        'Auswahl offen lassen',
+      'After a click, the quick picker stays open for the next constant.':
+        'Nach einem Klick bleibt die Schnellauswahl für die nächste Konstante offen.',
+      'Clicking in the picker':
+        'Klick in der Auswahl',
+      '“Insert” types the constant into the text field you were in.':
+        '„Einfügen“ tippt die Konstante in das Textfeld, in dem du warst.',
+      'Digits at the start':
+        'Stellen am Anfang',
+      'Digits at the end':
+        'Stellen am Ende',
+      'Shows a long value by its first and last decimals. Only what is shown changes: the full value is still copied and inserted.':
+        'Zeigt einen langen Wert mit seinen ersten und letzten Nachkommastellen. Nur die Anzeige ändert sich: Kopiert und eingefügt wird weiterhin der vollständige Wert.',
+      'Minimum decimals to shorten': 'Kürzen ab so vielen Nachkommastellen',
       'Insert and copy': 'Einfügen und kopieren',
       'Insert only': 'Nur einfügen',
       'Copy only': 'Nur kopieren',
@@ -787,7 +951,6 @@
 
       // Options page
       '{name} — Settings': '{name} — Einstellungen',
-      'Enable the extension': 'Erweiterung aktivieren',
       'Saved': 'Gespeichert',
       'Reset to defaults': 'Auf Standardwerte zurücksetzen',
       'Click again to confirm': 'Zum Bestätigen erneut klicken',
@@ -871,6 +1034,9 @@
       'None yet. Press “+ Add” to create one.': '还没有。按“+ 添加”来创建。',
       'Name (e.g. g, or LaTeX: m_e)': '名称（例如 g，或 LaTeX：m_e）',
       'Value (e.g. 9.80665)': '数值（例如 9.80665）',
+      'How the name is written': '名称的书写方式',
+      'Name: LaTeX': '名称：LaTeX',
+      'Name: normal text': '名称：普通文本',
       'Save': '保存',
       'Cancel': '取消',
       'Mathematical constants': '数学常数',
@@ -905,18 +1071,57 @@
       'More constants…': '更多常数…',
       '{count} more in the library': '库中还有 {count} 个',
 
+      // Popup: "What's new" view (the entries themselves come from
+      // CHANGELOG.md and stay in English)
+      "What's new": '更新内容',
+      'Added': '新增',
+      'Changed': '更改',
+      'Removed': '移除',
+      'Features': '功能',
+      'Improvements': '改进',
+      'Docs': '文档',
+      'Initial release': '首次发布',
+      'Installed': '已安装',
+      'Could not load the list of changes.': '无法加载更新列表。',
+
       // Popup: settings view
       '← Back': '← 返回',
-      'Enabled': '已启用',
+      'Add the unit': '附带单位',
+      'Copies and inserts “299792458 m/s” instead of “299792458”. Built-in constants only.':
+        '复制和插入“299792458 m/s”，而不是“299792458”。仅适用于内置常数。',
       'Decimal places': '小数位数',
       'Notation': '记数法',
       'Normal (3.1415)': '普通（3.1415）',
       'Scientific (3.1415e0)': '科学记数法（3.1415e0）',
       'Language': '语言',
       'Auto (browser language)': '自动（浏览器语言）',
-      'Quick picker': '快速选择器',
-      'Keep quick picker open after copying': '复制后保持快速选择器打开',
-      'When a constant is clicked in the quick picker': '在快速选择器中点击时',
+      'Quick picker on web pages':
+        '网页上的快速选择器',
+      'When off, the shortcut and the right-click menu do nothing on pages. The popup still works.':
+        '关闭后，快捷键和右键菜单在网页上不起作用。弹出窗口仍可使用。',
+      'Digits after the point in built-in constants (0–100). The rest is cut off, not rounded.':
+        '内置常数小数点后的位数（0–100）。多余部分直接截断，不四舍五入。',
+      'Shorten long values':
+        '缩短较长的数值',
+      'Shows 3.141…3238 on screen. The full value is still copied.':
+        '屏幕上显示为 3.141…3238，复制的仍是完整数值。',
+      'Picker shortcut':
+        '选择器快捷键',
+      'Keep picker open':
+        '保持选择器打开',
+      'After a click, the quick picker stays open for the next constant.':
+        '点击后快速选择器保持打开，方便选择下一个常数。',
+      'Clicking in the picker':
+        '在选择器中点击时',
+      '“Insert” types the constant into the text field you were in.':
+        '“插入”会把常数输入到你刚才所在的文本框。',
+      'Digits at the start':
+        '开头的位数',
+      'Digits at the end':
+        '末尾的位数',
+      'Shows a long value by its first and last decimals. Only what is shown changes: the full value is still copied and inserted.':
+        '只显示较长数值的开头和末尾几位小数。仅影响显示：复制和插入的仍是完整数值。',
+      'Minimum decimals to shorten': '达到此小数位数才缩短',
       'Insert and copy': '插入并复制',
       'Insert only': '仅插入',
       'Copy only': '仅复制',
@@ -989,7 +1194,6 @@
 
       // Options page
       '{name} — Settings': '{name} — 设置',
-      'Enable the extension': '启用扩展',
       'Saved': '已保存',
       'Reset to defaults': '恢复默认设置',
       'Click again to confirm': '再次点击以确认',
@@ -1071,6 +1275,9 @@
       'None yet. Press “+ Add” to create one.': 'まだありません。「+ 追加」を押して作成してください。',
       'Name (e.g. g, or LaTeX: m_e)': '名前（例: g、または LaTeX: m_e）',
       'Value (e.g. 9.80665)': '値（例: 9.80665）',
+      'How the name is written': '名前の書き方',
+      'Name: LaTeX': '名前: LaTeX',
+      'Name: normal text': '名前: 通常のテキスト',
       'Save': '保存',
       'Cancel': 'キャンセル',
       'Mathematical constants': '数学定数',
@@ -1105,18 +1312,57 @@
       'More constants…': 'その他の定数…',
       '{count} more in the library': 'ライブラリにあと {count} 個',
 
+      // Popup: "What's new" view (the entries themselves come from
+      // CHANGELOG.md and stay in English)
+      "What's new": '新着情報',
+      'Added': '追加',
+      'Changed': '変更',
+      'Removed': '削除',
+      'Features': '機能',
+      'Improvements': '改善',
+      'Docs': 'ドキュメント',
+      'Initial release': '初回リリース',
+      'Installed': 'インストール済み',
+      'Could not load the list of changes.': '変更一覧を読み込めませんでした。',
+
       // Popup: settings view
       '← Back': '← 戻る',
-      'Enabled': '有効',
+      'Add the unit': '単位を付ける',
+      'Copies and inserts “299792458 m/s” instead of “299792458”. Built-in constants only.':
+        '「299792458」ではなく「299792458 m/s」をコピー・挿入します。組み込みの定数のみ。',
       'Decimal places': '小数点以下の桁数',
       'Notation': '表記',
       'Normal (3.1415)': '通常（3.1415）',
       'Scientific (3.1415e0)': '指数表記（3.1415e0）',
       'Language': '言語',
       'Auto (browser language)': '自動（ブラウザの言語）',
-      'Quick picker': 'クイックピッカー',
-      'Keep quick picker open after copying': 'コピー後もクイックピッカーを開いたままにする',
-      'When a constant is clicked in the quick picker': 'クイックピッカーでクリックしたとき',
+      'Quick picker on web pages':
+        'ウェブページでのクイックピッカー',
+      'When off, the shortcut and the right-click menu do nothing on pages. The popup still works.':
+        'オフにすると、ページ上でショートカットと右クリックメニューは動作しません。ポップアップは引き続き使えます。',
+      'Digits after the point in built-in constants (0–100). The rest is cut off, not rounded.':
+        '組み込み定数の小数点以下の桁数（0–100）。残りは切り捨てられ、四捨五入はされません。',
+      'Shorten long values':
+        '長い値を省略表示',
+      'Shows 3.141…3238 on screen. The full value is still copied.':
+        '画面には 3.141…3238 のように表示します。コピーされるのは完全な値です。',
+      'Picker shortcut':
+        'ピッカーのショートカット',
+      'Keep picker open':
+        'ピッカーを開いたままにする',
+      'After a click, the quick picker stays open for the next constant.':
+        'クリック後もクイックピッカーを開いたままにし、次の定数を選べます。',
+      'Clicking in the picker':
+        'ピッカーでクリックしたとき',
+      '“Insert” types the constant into the text field you were in.':
+        '「挿入」は、入力中だったテキスト欄に定数を入力します。',
+      'Digits at the start':
+        '先頭の桁数',
+      'Digits at the end':
+        '末尾の桁数',
+      'Shows a long value by its first and last decimals. Only what is shown changes: the full value is still copied and inserted.':
+        '長い値を小数部の先頭と末尾だけで表示します。変わるのは表示だけで、コピーや挿入には完全な値が使われます。',
+      'Minimum decimals to shorten': '省略を始める小数桁数',
       'Insert and copy': '挿入してコピー',
       'Insert only': '挿入のみ',
       'Copy only': 'コピーのみ',
@@ -1191,7 +1437,6 @@
 
       // Options page
       '{name} — Settings': '{name} — 設定',
-      'Enable the extension': '拡張機能を有効にする',
       'Saved': '保存しました',
       'Reset to defaults': '既定値に戻す',
       'Click again to confirm': 'もう一度クリックして確定',
