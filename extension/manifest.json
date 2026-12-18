@@ -2,7 +2,8 @@
   "manifest_version": 3,
   "name": "MyConstant",
   "version": "0.2.0",
-  "description": "196 mathematical and physical constants, one click away: copy from the toolbar, or type them into any page with a quick picker.",
+  "description": "__MSG_description__",
+  "default_locale": "en",
   "author": "IMBOBTHECODER",
   "homepage_url": "https://github.com/IMBOBTHECODER/MyConstant",
 
@@ -22,7 +23,7 @@
   },
 
   "background": {
-    "scripts": ["background/service-worker.js"],
+    "service_worker": "background/service-worker.js",
     "type": "module"
   },
 

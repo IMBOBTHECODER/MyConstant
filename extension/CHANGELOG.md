@@ -21,6 +21,8 @@ What changed in MyConstant, newest first. The format follows
  - Added a custom scrollbar in the popup and the quick picker
  - Added pinning straight from the library
  - Added a choice between LaTeX and normal text for the name of your own constants
+ - Added the extension's description in all seven languages
+ - Added a website in docs/
 
 ### Changed 
  - Reworked README.md
@@ -31,6 +33,8 @@ What changed in MyConstant, newest first. The format follows
  - Updated extension logo, extension description, and Firefox add-on ID in the manifests
  - CHANGELOG.md is now packed with the extension (read by "What's new")
  - The extension popup is widened
+ - Moved the extension into its own folder, extension/
+ - Updated manual installation in README.md
 
 ### Removed
  - Removed placeholder logo

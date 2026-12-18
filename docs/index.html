@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  The page about MyConstant. One file on its own: no build step, no
+  scripts, nothing shared with the extension. Open it in a browser to see
+  it. The pictures beside it are copies (icon.png from
+  extension/assets/app/icon128.png, popup-*.png from assets/readme/);
+  copy them again when those change.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MyConstant — every constant you need, one click away</title>
+    <meta name="description" content="A browser extension with 196 mathematical and physical constants: copy one from the toolbar, or type it into any page with a quick picker.">
+    <link rel="icon" href="icon.png">
+    <style>
+      /* The extension's own bare look: the browser's colours, square
+         corners, nothing decorative. */
+      :root { color-scheme: light dark; }
+      body {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 48px 20px;
+        font: 16px/1.5 system-ui, sans-serif;
+      }
+      header { display: flex; align-items: center; gap: 14px; }
+      header img { width: 56px; height: 56px; }
+      h1 { margin: 0; font-size: 32px; }
+      h2 { margin: 32px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+      .lead { font-size: 20px; }
+      .get { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
+      .get a {
+        padding: 8px 14px;
+        border: 1px solid;
+        color: inherit;
+        text-decoration: none;
+      }
+      .get a:first-child { background: CanvasText; color: Canvas; border-color: CanvasText; }
+      .popup { display: block; width: 320px; max-width: 100%; margin: 32px auto; border: 1px solid GrayText; }
+      li { margin: 4px 0; }
+      kbd { padding: 0 4px; border: 1px solid GrayText; font: inherit; }
+      footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid GrayText; font-size: 13px; color: GrayText; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="icon.png" alt="">
+      <h1>MyConstant</h1>
+    </header>
+
+    <p class="lead">Every constant you need, one click away, on any page.</p>
+    <p>
+      A browser extension with 196 mathematical and physical constants. Copy
+      one from the toolbar, or press <kbd>Alt</kbd>+<kbd>C</kbd> where you are
+      writing and click one: it is typed straight into the field you were in.
+    </p>
+
+    <!-- Replace the first address with the extension's own store page once it is published -->
+    <p class="get">
+      <a href="https://github.com/IMBOBTHECODER/MyConstant#get-it">Get MyConstant</a>
+      <a href="https://github.com/IMBOBTHECODER/MyConstant">Source on GitHub</a>
+    </p>
+
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="popup-dark.png">
+      <img class="popup" src="popup-light.png" alt="The popup: a search box, a coefficient box, pinned constants, your own constants and the built-in ones">
+    </picture>
+
+    <h2>What it does</h2>
+    <ul>
+      <li>196 built-in constants: mathematical, physical, chemistry, astronomical and unit conversions.</li>
+      <li>A quick picker at the mouse pointer on any page, which types the constant in for you.</li>
+      <li>Any multiple, worked out exactly: type <kbd>2</kbd> or <kbd>1/2</kbd>, then click a constant.</li>
+      <li>Your own constants, with names in LaTeX or normal text.</li>
+      <li>Seven languages.</li>
+    </ul>
+
+    <h2>Privacy</h2>
+    <p>No account, no network access, nothing collected. Free and open source (GPL-3.0-or-later).</p>
+
+    <footer>
+      Chrome, Edge, Brave and other Chromium browsers; Firefox 128 and later.
+      <a href="https://github.com/IMBOBTHECODER/MyConstant/issues">Report a bug or a wrong value</a>.
+    </footer>
+  </body>
+</html>

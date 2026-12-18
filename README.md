@@ -56,17 +56,17 @@
 
 The manual way, for Firefox or for running the code from this repository:
 [download the ZIP](https://github.com/IMBOBTHECODER/MyConstant/archive/refs/heads/main.zip)
-and unpack it, or `git clone`, then load the folder.
+and unpack it, or `git clone`, then load the `extension` folder inside it.
 
 **Chrome, Edge, Brave and other Chromium browsers**
 
 1. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`).
 2. Switch on **Developer mode**.
-3. Press **Load unpacked** and choose the MyConstant folder.
+3. Press **Load unpacked** and choose the `extension` folder.
 
 **Firefox**
 
-1. In the folder, replace `manifest.json` with a copy of
+1. In the `extension` folder, replace `manifest.json` with a copy of
    `manifest.firefox.json` (renamed to `manifest.json`).
 2. Open `about:debugging#/runtime/this-firefox`.
 3. Press **Load Temporary Add-on…** and choose that `manifest.json`.

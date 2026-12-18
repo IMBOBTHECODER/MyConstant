@@ -1,6 +1,8 @@
 # Assets
 
-Every image the extension uses lives here. Replace a file (keeping its
+Every image the extension uses lives here. (The pictures in the project
+README are not part of the extension: they are in `assets/readme/`, one
+folder up.) Replace a file (keeping its
 name) and reload the extension to change how it looks — no code changes.
 
 ## `app/` — the extension's own icon
@@ -17,7 +19,7 @@ the π logo on a dark circle.
 `icon16.original.webp` is left over from the first placeholder icon; it is
 unused, is not packaged, and is safe to delete.
 
-## `readme/` — pictures in the project README
+## `../../assets/readme/` — pictures in the project README
 
 `title-light.svg` and `title-dark.svg`: the name "MyConstant" drawn in a
 bold monospace font, one for each colour scheme. The extension does not use them.
