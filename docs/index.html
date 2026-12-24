@@ -2,85 +2,357 @@
 <!--
   The page about MyConstant. One file on its own: no build step, no
   scripts, nothing shared with the extension. Open it in a browser to see
-  it. The pictures beside it are copies (icon.png from
-  extension/assets/app/icon128.png, popup-*.png from assets/readme/);
-  copy them again when those change.
+  it. It follows README.md section by section: when the README changes,
+  change this page too (and the facts in the head and under Questions). The pictures beside it are copies (icon.png from
+  extension/assets/app/icon128.png, social.png from dist/demo-src/store.mjs,
+  the rest from assets/readme/); copy
+  them again when those change.
 -->
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MyConstant — every constant you need, one click away</title>
-    <meta name="description" content="A browser extension with 196 mathematical and physical constants: copy one from the toolbar, or type it into any page with a quick picker.">
+    <title>MyConstant: math and physics constants browser extension</title>
+    <meta name="description" content="Free browser extension with 196 math, physics and chemistry constants. Copy one from the toolbar or type it into any page. For Chrome, Edge, Brave and Firefox.">
+    <link rel="canonical" href="https://imbobthecoder.github.io/MyConstant/">
+    <!-- The card shown when the address is shared (chat, social networks) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MyConstant">
+    <meta property="og:url" content="https://imbobthecoder.github.io/MyConstant/">
+    <meta property="og:title" content="MyConstant: math and physics constants browser extension">
+    <meta property="og:description" content="Free browser extension with 196 math, physics and chemistry constants. Copy one from the toolbar or type it into any page. For Chrome, Edge, Brave and Firefox.">
+    <meta property="og:image" content="https://imbobthecoder.github.io/MyConstant/social.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="MyConstant: every constant, one click away, beside the extension's popup">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- The same facts for search engines and AI assistants. Data, not a script:
+         nothing here runs. Keep it true to the page. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://imbobthecoder.github.io/MyConstant/#website",
+            "url": "https://imbobthecoder.github.io/MyConstant/",
+            "name": "MyConstant",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://imbobthecoder.github.io/MyConstant/#app",
+            "name": "MyConstant",
+            "url": "https://imbobthecoder.github.io/MyConstant/",
+            "description": "Free browser extension with 196 math, physics and chemistry constants. Copy one from the toolbar or type it into any page. For Chrome, Edge, Brave and Firefox.",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Windows, macOS, Linux",
+            "softwareRequirements": "Chrome, Edge, Brave or another Chromium browser, or Firefox 128 or later",
+            "image": "https://imbobthecoder.github.io/MyConstant/social.png",
+            "screenshot": "https://imbobthecoder.github.io/MyConstant/browser.jpg",
+            "installUrl": [
+              "https://chromewebstore.google.com/detail/myconstant/cppjfgmgdhabccgobhabehcelpjaiang",
+              "https://addons.mozilla.org/firefox/addon/myconstant/"
+            ],
+            "sameAs": [
+              "https://github.com/IMBOBTHECODER/MyConstant",
+              "https://chromewebstore.google.com/detail/myconstant/cppjfgmgdhabccgobhabehcelpjaiang",
+              "https://addons.mozilla.org/firefox/addon/myconstant/"
+            ],
+            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+            "isAccessibleForFree": true,
+            "inLanguage": [
+              "en",
+              "vi",
+              "es",
+              "fr",
+              "de",
+              "zh-Hans",
+              "ja"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "IMBOBTHECODER",
+              "url": "https://github.com/IMBOBTHECODER"
+            }
+          }
+        ]
+      }
+    </script>
     <link rel="icon" href="icon.png">
     <style>
       /* The extension's own bare look: the browser's colours, square
          corners, nothing decorative. */
       :root { color-scheme: light dark; }
       body {
-        max-width: 640px;
+        max-width: 820px;
         margin: 0 auto;
         padding: 48px 20px;
         font: 16px/1.5 system-ui, sans-serif;
       }
-      header { display: flex; align-items: center; gap: 14px; }
-      header img { width: 56px; height: 56px; }
-      h1 { margin: 0; font-size: 32px; }
-      h2 { margin: 32px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
-      .lead { font-size: 20px; }
-      .get { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
-      .get a {
-        padding: 8px 14px;
-        border: 1px solid;
+      h1 {
+        margin: 0 0 20px;
+        text-align: center;
+        font: 700 60px/1.3 'Cascadia Code', Consolas, 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace;
+      }
+      h1 span { padding: 0 8px 4px; border-bottom: 1px solid GrayText; }
+      h2 { margin: 48px 0 12px; padding-bottom: 6px; border-bottom: 1px solid GrayText; font-size: 24px; }
+      h3 { margin: 28px 0 8px; font-size: 18px; }
+      .top { text-align: center; }
+      .facts { font-size: 13px; color: GrayText; }
+      .figure { text-align: center; margin: 24px 0; }
+      img { max-width: 100%; height: auto; }
+      .figure img { border: 1px solid GrayText; }
+      /* Contents: a grid of cells; each overlaps its neighbour by the 1px border. */
+      .contents { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 1px 1px 0; }
+      .contents a {
+        margin: 0 -1px -1px 0;
+        padding: 10px 12px;
+        border: 1px solid GrayText;
         color: inherit;
         text-decoration: none;
       }
-      .get a:first-child { background: CanvasText; color: Canvas; border-color: CanvasText; }
-      .popup { display: block; width: 320px; max-width: 100%; margin: 32px auto; border: 1px solid GrayText; }
-      li { margin: 4px 0; }
-      kbd { padding: 0 4px; border: 1px solid GrayText; font: inherit; }
-      footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid GrayText; font-size: 13px; color: GrayText; }
+      .contents b, .contents span { display: block; }
+      .contents b { line-height: 1.3; }
+      .contents span { margin-top: 4px; font-size: 13px; color: color-mix(in srgb, CanvasText 70%, Canvas); }
+      .contents a:hover, .contents a:focus-visible { background: CanvasText; color: Canvas; }
+      .contents a:hover span, .contents a:focus-visible span { color: inherit; }
+      @media (max-width: 700px) { .contents { grid-template-columns: repeat(2, 1fr); } .contents a:last-child { grid-column: span 2; } }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .badges img { height: 70px; display: block; }
+      li { margin: 6px 0; }
+      kbd { padding: 0 4px; border: 1px solid GrayText; font: inherit; font-size: 0.9em; }
+      code { font: 0.9em Consolas, 'SF Mono', Menlo, monospace; }
+      table { border-collapse: collapse; margin: 16px 0; }
+      th, td { padding: 6px 12px; border: 1px solid GrayText; text-align: left; vertical-align: top; }
+      footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid GrayText; font-size: 13px; color: GrayText; }
+      @media (max-width: 520px) { h1 { font-size: 40px; } }
     </style>
   </head>
   <body>
-    <header>
-      <img src="icon.png" alt="">
-      <h1>MyConstant</h1>
-    </header>
+    <h1><span>MyConstant</span></h1>
 
-    <p class="lead">Every constant you need, one click away, on any page.</p>
+    <div class="top">
+      <p class="facts">Version 0.2.1 · GPL-3.0-or-later · Manifest V3 · 196 constants · 7 languages</p>
+      <p>MyConstant is a free, open-source browser extension that copies or types any of 196 mathematical, physical, chemistry and astronomical constants and unit conversions. It works in Chrome, Edge, Brave and Firefox.</p>
+      <p>Tired of constantly switching tabs and finding constants for your research paper?</p>
+      <p>Every constant you need, one click away, on any page.</p>
+      <p>No build step, no dependencies, no network access. Just pure productivity.</p>
+    </div>
+
+    <p class="figure">
+      <img src="browser.jpg" fetchpriority="high" width="820" height="461" alt="MyConstant's popup open in the browser, over a paper being written in a LaTeX editor">
+    </p>
+
+    <h2 id="contents">Contents</h2>
+    <nav class="contents" aria-labelledby="contents">
+      <a href="#get-it"><b>Get it</b><span>Chrome, Firefox, or by hand</span></a>
+      <a href="#features"><b>Features</b><span>Everything it can do</span></a>
+      <a href="#using-it"><b>Using it</b><span>Popup, quick picker, library</span></a>
+      <a href="#compatibility"><b>Compatibility</b><span>Browsers and systems</span></a>
+      <a href="#privacy-and-permissions"><b>Privacy and permissions</b><span>Nothing is collected</span></a>
+      <a href="#questions"><b>Questions</b><span>Short answers</span></a>
+      <a href="#licence"><b>Licence</b><span>Free software, GPL-3.0</span></a>
+      <a href="#contact"><b>Contact</b><span>Bugs and requests</span></a>
+      <a href="#reference"><b>Reference</b><span>Where the values come from</span></a>
+    </nav>
+
+    <h2 id="get-it">Get it</h2>
+    <p class="badges">
+      <a href="https://chromewebstore.google.com/detail/myconstant/cppjfgmgdhabccgobhabehcelpjaiang"><img src="chrome-web-store.png" alt="Available in the Chrome Web Store"></a>
+      <a href="https://addons.mozilla.org/firefox/addon/myconstant/"><img src="firefox-add-ons.svg" alt="Get the add-on for Firefox"></a>
+    </p>
+    <p>The Chrome Web Store one is for Chrome, Edge, Brave and other Chromium browsers.</p>
+
+    <h3>Manual installation</h3>
     <p>
-      A browser extension with 196 mathematical and physical constants. Copy
-      one from the toolbar, or press <kbd>Alt</kbd>+<kbd>C</kbd> where you are
-      writing and click one: it is typed straight into the field you were in.
+      The manual way, for running the code from the repository:
+      <a href="https://github.com/IMBOBTHECODER/MyConstant/archive/refs/heads/main.zip">download the ZIP</a>
+      and unpack it, or <code>git clone</code>, then load the <code>extension</code> folder inside it.
     </p>
+    <p><b>Chrome, Edge, Brave and other Chromium browsers</b></p>
+    <ol>
+      <li>Open <code>chrome://extensions</code> (<code>edge://extensions</code>, <code>brave://extensions</code>).</li>
+      <li>Switch on <b>Developer mode</b>.</li>
+      <li>Press <b>Load unpacked</b> and choose the <code>extension</code> folder.</li>
+    </ol>
+    <p><b>Firefox</b></p>
+    <ol>
+      <li>In the <code>extension</code> folder, replace <code>manifest.json</code> with a copy of <code>manifest.firefox.json</code> (renamed to <code>manifest.json</code>).</li>
+      <li>Open <code>about:debugging#/runtime/this-firefox</code>.</li>
+      <li>Press <b>Load Temporary Add-on…</b> and choose that <code>manifest.json</code>. Firefox keeps it until the browser is closed.</li>
+    </ol>
 
-    <!-- Replace the first address with the extension's own store page once it is published -->
-    <p class="get">
-      <a href="https://github.com/IMBOBTHECODER/MyConstant#get-it">Get MyConstant</a>
-      <a href="https://github.com/IMBOBTHECODER/MyConstant">Source on GitHub</a>
-    </p>
-
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="popup-dark.png">
-      <img class="popup" src="popup-light.png" alt="The popup: a search box, a coefficient box, pinned constants, your own constants and the built-in ones">
-    </picture>
-
-    <h2>What it does</h2>
+    <h2 id="features">Features</h2>
     <ul>
-      <li>196 built-in constants: mathematical, physical, chemistry, astronomical and unit conversions.</li>
-      <li>A quick picker at the mouse pointer on any page, which types the constant in for you.</li>
-      <li>Any multiple, worked out exactly: type <kbd>2</kbd> or <kbd>1/2</kbd>, then click a constant.</li>
-      <li>Your own constants, with names in LaTeX or normal text.</li>
-      <li>Seven languages.</li>
+      <li><b>196 built-in constants</b> in five categories: mathematical, physical, chemistry, astronomical and unit conversions. The 44 most used are in the popup to begin with; the rest are in the library, where you choose what the popup shows (one by one, or with a preset such as Physics or Chemistry).</li>
+      <li><b>Your own constants</b>: add, edit and remove them; names can be written in LaTeX (<code>m_e</code>, <code>\frac{h}{2\pi}</code>) or kept as normal text (<code>my_var</code>). Removed ones go to a bin for 30 days, where they can be restored or deleted straight away.</li>
+      <li><b>Pinned</b> constants stay at the top of the popup; pin them in the popup or straight from the library.</li>
+      <li><b>Quick picker</b>: a small window at the mouse pointer on any page, opened with a keyboard shortcut (<kbd>Alt</kbd>+<kbd>C</kbd> by default, <kbd>Control</kbd>+<kbd>C</kbd> on a Mac) or from the right-click menu. Clicking a constant types it into the text field you were in and copies it.</li>
+      <li><b>Coefficient</b>: type <code>2</code> or <code>1/2</code>, then click a constant to get that many times its value, worked out exactly.</li>
+      <li><b>Convert a highlighted number</b>: highlight <code>100</code> on a page, click a unit conversion in the quick picker, and get the converted number.</li>
+      <li><b>Formatting</b>: decimal places (0–100), long values shown shortened (<code>3.141…3238</code>, the full value is still copied), normal or scientific notation, and any number base from 2 to 36.</li>
+      <li><b>Units</b>: built-in constants can be copied with their unit (<code>299792458 m/s</code>). Off to begin with.</li>
+      <li><b>Search</b> by symbol, name or value, forgiving of typos ("plnck").</li>
+      <li><b>Backup</b> to a file and restore from it.</li>
+      <li>Seven languages, switchable while running: English, Tiếng Việt, Español, Français, Deutsch, 中文（简体） and 日本語.</li>
+      <li><b>What's new</b>: the list of changes in each version, inside the popup.</li>
     </ul>
 
-    <h2>Privacy</h2>
-    <p>No account, no network access, nothing collected. Free and open source (GPL-3.0-or-later).</p>
+    <h2 id="using-it">Using it</h2>
+    <p>
+      <b>Popup.</b> Click the toolbar icon, then click a constant to copy it. Hover a constant for the
+      pin button; hover one of your own for edit and remove. <b>+ Add</b> creates your own constant.
+      The gear opens the settings; the button beside it shows what is new in each version.
+    </p>
+    <p class="figure">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="popup-dark.png">
+        <img loading="lazy" src="popup-light.png" width="320" height="522" alt="The popup: a search box, a coefficient box, pinned constants, your own constants and the built-in ones">
+      </picture>
+    </p>
+    <p>
+      <b>Coefficient.</b> Type a number in the box marked × (<code>2</code>, <code>0.5</code>,
+      <code>1/2</code>, <code>-3</code>), then click a constant. There is no separate π/2 entry: type
+      <code>1/2</code> and click π.
+    </p>
+    <p>
+      <b>Quick picker.</b> On any web page press <kbd>Alt</kbd>+<kbd>C</kbd> (Mac:
+      <kbd>Control</kbd>+<kbd>C</kbd>), or right-click and choose <b>MyConstant: open quick picker</b>.
+      It lists your pinned and own constants; with none yet, it suggests the built-ins you copy most.
+      Clicking one types it into the field your cursor was in and copies it. It stays open until you
+      press the shortcut again, press <kbd>Esc</kbd> or click outside it (this can be changed in the
+      settings). It cannot open on the browser's own pages, such as the new tab page or settings.
+    </p>
+    <p class="figure">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="picker-dark.png">
+        <img loading="lazy" src="picker-light.png" width="520" height="411" alt="The quick picker open on a web page, after typing the speed of light into a text field">
+      </picture>
+    </p>
+    <p>
+      <b>Converting a number.</b> Highlight a number on the page (<code>100</code>), open the quick
+      picker and click a unit conversion such as in→m: you get the converted number
+      (<code>2.54</code>), typed over the highlighted one if it is in a text field. Other constants
+      ignore the highlight; for those, use the coefficient box.
+    </p>
+    <p>
+      <b>Library.</b> Press <b>+ More constants…</b> at the bottom of the popup. Click a constant to
+      add it to the popup or take it out, or pick a preset:
+    </p>
+    <table>
+      <tr><th>Group</th><th>Presets</th></tr>
+      <tr><td>Essentials</td><td>Light (12), Medium (29), All (44, what you start with)</td></tr>
+      <tr><td>Subjects</td><td>Mathematics, Physics, Chemistry, Astronomy, Engineering</td></tr>
+      <tr><td></td><td>Everything (all 196)</td></tr>
+    </table>
+    <p>
+      Each constant there also has a pin button in its corner, so you can pin one to the top of the
+      popup without adding it first.
+    </p>
+    <p class="figure">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="library-dark.png">
+        <img loading="lazy" src="library-light.png" width="760" height="507" alt="The library page, where you choose which built-in constants the popup shows">
+      </picture>
+    </p>
+    <p>
+      <b>Settings.</b> In the popup: language, whether the unit is added to what is copied and
+      inserted (<code>299792458 m/s</code>; built-in constants only, not your own), the quick picker
+      on web pages (on or off), decimal places, notation, shortened long values, the shortcut, whether
+      the picker stays open, and what a click in it does (insert and copy, insert only, or copy only).
+      When recording a shortcut, combinations the browser reserves are refused, and well-known ones
+      (<kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd>, ...) need a second press to confirm.
+      <b>Advanced settings</b> has the number base, how long values are shortened (digits kept at the
+      start and the end, and how many decimals count as long), reset to defaults, and backup (export
+      to / import from a file).
+    </p>
+
+    <h2 id="compatibility">Compatibility</h2>
+    <p>One codebase, no per-browser builds.</p>
+    <table>
+      <tr><th>Browser</th><th>Status</th></tr>
+      <tr><td>Chrome, Edge, Brave, Opera, Vivaldi, Arc</td><td>Supported</td></tr>
+      <tr><td>Firefox 128+ (desktop)</td><td>Supported</td></tr>
+      <tr><td>Safari</td><td>Needs converting with Apple's Xcode tool</td></tr>
+    </table>
+    <p>
+      Written for Windows, macOS and Linux; tested on Windows only so far. Shortcuts are stored by
+      physical key, so they behave the same on every keyboard layout; modifier keys are shown with the
+      local names (<kbd>Option</kbd> / <kbd>Cmd</kbd> on a Mac).
+    </p>
+
+    <h2 id="privacy-and-permissions">Privacy and permissions</h2>
+    <p>
+      The extension makes no network requests and collects nothing. Your constants, pins, selection
+      and settings are kept in the browser's sync storage; how often you copy each constant (used for
+      quick-picker suggestions) stays on the device.
+    </p>
+    <table>
+      <tr><th>Permission</th><th>Why</th></tr>
+      <tr><td><code>storage</code></td><td>Saving your constants and settings</td></tr>
+      <tr><td><code>contextMenus</code></td><td>The right-click entry that opens the quick picker</td></tr>
+      <tr><td><code>scripting</code></td><td>Putting the quick picker into tabs already open at install or update, so they work without a refresh</td></tr>
+      <tr><td>Access to all sites</td><td>The quick picker is meant to work on whatever page you are on</td></tr>
+    </table>
+    <p>
+      On pages, the extension only listens for the shortcut and writes the constant you clicked into
+      the field you were in. It does not read page content or the clipboard, with one exception: when
+      you click a unit conversion in the quick picker, it looks at the text you have highlighted to
+      see whether it is a number to convert. That text is not kept or sent anywhere.
+    </p>
+
+    <!-- On this page only, not in README.md -->
+    <h2 id="questions">Questions</h2>
+    <h3>Is MyConstant free?</h3>
+    <p>Yes. It is free and open source under the GNU General Public License, version 3 or later, with no account and no adverts.</p>
+    <h3>Which browsers does it work in?</h3>
+    <p>Chrome, Edge, Brave and other Chromium browsers, and Firefox 128 or later on a computer. Safari is not supported as it is.</p>
+    <h3>Which constants does it have?</h3>
+    <p>196 in total: 49 mathematical (such as π, e and φ), 54 physical (such as the speed of light, the Planck constant and the Boltzmann constant), 20 for chemistry, 30 astronomical and 43 unit conversions. You can add your own.</p>
+    <h3>Where do the values come from?</h3>
+    <p>Physical and chemistry constants follow the NIST 2022 CODATA adjustment, unit conversions follow exact definitions, and astronomical values come from NASA fact sheets and the IAU 2015 nominal values. Mathematical constants are stored to 100 decimal places.</p>
+    <h3>How do I type a constant into a LaTeX editor such as Overleaf?</h3>
+    <p>Put the cursor where the number should go, press <kbd>Alt</kbd>+<kbd>C</kbd> (<kbd>Control</kbd>+<kbd>C</kbd> on a Mac) and click the constant. It is typed in and copied to the clipboard as well.</p>
+    <h3>Does it collect any data?</h3>
+    <p>No. It makes no network requests and collects nothing.</p>
+
+    <h2 id="licence">Licence</h2>
+    <p>Copyright (C) 2026 MyConstant contributors</p>
+    <p>
+      MyConstant is free software: you can redistribute it and/or modify it under the terms of the
+      GNU General Public License as published by the Free Software Foundation, either version 3 of
+      the License, or (at your option) any later version. It is distributed in the hope that it will
+      be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+      FITNESS FOR A PARTICULAR PURPOSE. The full text is in
+      <a href="https://github.com/IMBOBTHECODER/MyConstant/blob/main/LICENSE">LICENSE</a>.
+    </p>
+
+    <h2 id="contact">Contact</h2>
+    <ul>
+      <li><b>Bugs, wrong values and requests for a constant</b>: <a href="https://github.com/IMBOBTHECODER/MyConstant/issues">open an issue</a>.</li>
+      <li><b>Anything else</b>: <a href="https://github.com/IMBOBTHECODER">@IMBOBTHECODER</a> on GitHub.</li>
+    </ul>
+
+    <h2 id="reference">Reference</h2>
+    <ul>
+      <li>Physical and chemistry constants: <a href="https://physics.nist.gov/cuu/Constants/">NIST, 2022 CODATA adjustment</a>, in SI units. The unit is in each constant's name.</li>
+      <li>Mathematical constants: stored to 100 decimal places. The digits can be checked against the <a href="https://oeis.org/">OEIS</a>, for example <a href="https://oeis.org/A000796">π (A000796)</a>.</li>
+      <li>Unit conversions: computed from the exact definitions, as listed in the <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors">NIST Guide to the SI, Appendix B</a>.</li>
+      <li>Astronomical values: <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA planetary fact sheets</a> and the <a href="https://arxiv.org/abs/1510.07674">IAU 2015 nominal values (Resolution B3)</a>.</li>
+    </ul>
+    <p>
+      Measured constants are never padded: asking for more decimal places than are known gives only
+      the known digits.
+    </p>
 
     <footer>
-      Chrome, Edge, Brave and other Chromium browsers; Firefox 128 and later.
-      <a href="https://github.com/IMBOBTHECODER/MyConstant/issues">Report a bug or a wrong value</a>.
+      <a href="https://github.com/IMBOBTHECODER/MyConstant">Source on GitHub</a>
     </footer>
   </body>
 </html>

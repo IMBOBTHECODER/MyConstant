@@ -36,6 +36,15 @@ drawn (it is a still from the demo video's stage); the popup is the real
 one. Retake it with
 `node dist/demo-src/render.mjs --hero assets/readme/browser.jpg`.
 
+`chrome-web-store.png`: Google's own "Available in the Chrome Web Store"
+badge (340 x 96), unchanged, from
+https://developer.chrome.com/docs/webstore/branding. Its rules: do not
+alter it, and link it to the extension's store page.
+
+`firefox-add-ons.svg`: Mozilla's own "Get the add-on" badge, unchanged, from
+https://extensionworkshop.com/documentation/publish/promoting-your-extension/.
+Link it to the add-on's page on addons.mozilla.org.
+
 The extension uses none of these, and they are not packaged.
 
 ## `icons/` — icons inside the popup and the library

@@ -3,7 +3,21 @@
 What changed in MyConstant, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-**Versions:** [0.2.0](#v0.2.0) · [0.1.0](#v0.1.0) · [0.0.1](#v0.0.1)
+**Versions:** [0.2.1](#v0.2.1) · [0.2.0](#v0.2.0) · [0.1.0](#v0.1.0) · [0.0.1](#v0.0.1)
+
+---
+
+<a id="v0.2.1"></a>
+
+## v0.2.1 - 2026-12-24 &nbsp; <sub>`DOCS`</sub>
+### Added
+ - Added Chrome Web Store and Firefox Add-ons badges in README.md and the website
+ - Added a "Questions" section in the website
+ - Added search engine details, a link preview and a sitemap for the website
+
+### Changed
+ - Reworked the website to follow README.md
+ - Updated "Get it" section in README.md
 
 ---
 

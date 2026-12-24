@@ -6,7 +6,7 @@
 </h1>
 
 <p align="center">
-  <img alt="Version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-blue?style=for-the-badge">
+  <img alt="Version 0.2.1" src="https://img.shields.io/badge/version-0.2.1-blue?style=for-the-badge">
   <a href="LICENSE"><img alt="Licence: GPL-3.0-or-later" src="https://img.shields.io/badge/licence-GPL--3.0--or--later-blue?style=for-the-badge"></a>
   <img alt="Manifest V3" src="https://img.shields.io/badge/manifest-V3-green?style=for-the-badge">
   <img alt="196 constants" src="https://img.shields.io/badge/constants-196-green?style=for-the-badge">
@@ -48,13 +48,15 @@
 
 ## Get it
 
-<!-- Replace the address below with the extension's own page once it is published -->
-**[Get MyConstant on the Chrome Web Store](https://chromewebstore.google.com/)**
-(for Chrome, Edge, Brave and other Chromium browsers).
+<a href="https://chromewebstore.google.com/detail/myconstant/cppjfgmgdhabccgobhabehcelpjaiang"><img src="assets/readme/chrome-web-store.png" alt="Available in the Chrome Web Store" height="70"></a>
+<a href="https://addons.mozilla.org/firefox/addon/myconstant/"><img src="assets/readme/firefox-add-ons.svg" alt="Get the add-on for Firefox" height="70"></a>
+
+The Chrome Web Store one is for Chrome, Edge, Brave and other Chromium
+browsers.
 
 ### Manual installation
 
-The manual way, for Firefox or for running the code from this repository:
+The manual way, for running the code from this repository:
 [download the ZIP](https://github.com/IMBOBTHECODER/MyConstant/archive/refs/heads/main.zip)
 and unpack it, or `git clone`, then load the `extension` folder inside it.
 
